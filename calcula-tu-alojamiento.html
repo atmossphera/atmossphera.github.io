@@ -519,17 +519,17 @@ function cuenta(){
   var p=num('xp'),m=+$('xo').value,c=+$('xc').value,z=$('xz').value,e=entera(),k=e?1:num('xu'),nuevo=$('xh').value==='Todavía no alquilo',d=function(n){return Math.round(n/10)*10};
   var t=function(a,b,y){return '<div'+(y?' class="y"':'')+'><span>'+a+'</span><b>'+b+'</b></div>'};
   var o=Z[z]||45,n=nuevo?30*o/100:c+(+$('gn').value),pr=nuevo?p:p*(1+$('gp').value/100);
-  var antes=nuevo?0:p*c*m*k*.85,con=pr*n*m*k*.85,mas=d(con-antes),parte=e?d(con*G/100):0,q=mas-parte;
+  var antes=nuevo?0:p*c*m*k*.85,con=pr*n*m*k*.85,mas=d(con-antes),parte=e?d(con*G/100*1.21):0,q=mas-parte;
   if(!nuevo){$('gnv').textContent='+'+$('gn').value;$('gpv').textContent='+'+$('gp').value+' %';}
   if(e){
     R.querySelectorAll('[data-g]').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.g===G)});
     $('gm').textContent=G===10?'Llevamos el anuncio, los precios, las reservas, los mensajes y las reseñas.':'Todo lo de la online y, además, recibimos nosotros al huésped en la casa, le damos las llaves, pagamos la limpieza y cuidamos el jardín.';
-    $('gr').innerHTML=t(nuevo?'Ingresarías al año':'Ingresarías de más al año',eu(mas))+t('Nuestra parte',eu(parte))+t(nuevo?'Te quedarían':q>=0?'Te quedarían de más':'Te quedaría de menos',eu(Math.abs(q)),1);
+    $('gr').innerHTML=t(nuevo?'Ingresarías al año':'Ingresarías de más al año',eu(mas))+t('Nuestra parte, con IVA',eu(parte))+t(nuevo?'Te quedarían':q>=0?'Te quedarían de más':'Te quedaría de menos',eu(Math.abs(q)),1);
     var x=nuevo?'<p>Con '+p+' € por noche y la ocupación media '+(Z[z]?'de '+z:'de Cantabria')+' ('+o+' %). Es una referencia, no una previsión.</p>':q>0?'<p><strong>'+eu(q)+' nuevos al año</strong> para ti, con nuestra parte ya descontada.</p>':'<p>Con estos números no ganarías más dinero. '+(G===20?'Ganarías tiempo y te ahorrarías pagar la limpieza, que no hemos restado aquí.':'Te lo diríamos en el diagnóstico antes de empezar.')+'</p>';
-    $('gx').innerHTML=x+'<p class="cx-nt">Nuestra parte es el '+G+' % de todo lo que ingresa la casa, después de la comisión de la plataforma (aquí, un 15 % de ejemplo). Sin contar impuestos. Si no hay reservas, no cobramos. <a href="/tarifas.html">Ver tarifas</a>.</p>';
+    $('gx').innerHTML=x+'<p class="cx-nt">Nuestra parte es el '+G+' % más IVA (21 %) de todo lo que ingresa la casa, después de la comisión de la plataforma (aquí, un 15 % de ejemplo). Sin contar los impuestos que pagues tú. Si no hay reservas, no cobramos. <a href="/tarifas.html">Ver tarifas</a>.</p>';
   }else{
     $('gr').innerHTML=t(nuevo?'Ingresarías al año':'Ingresarías de más al año',eu(mas),1);
-    $('gx').innerHTML='<p>Ya descontada la comisión de las plataformas (aquí, un 15 % de ejemplo) y sin contar impuestos. '+(nuevo?'Usamos la ocupación media '+(Z[z]?'de '+z:'de Cantabria')+' ('+o+' %), que es de viviendas turísticas: tómalo solo como referencia. ':'')+'Nuestra parte es un presupuesto cerrado que te damos antes de empezar, junto con esta misma cuenta hecha con tus datos.</p>';
+    $('gx').innerHTML='<p>Ya descontada la comisión de las plataformas (aquí, un 15 % de ejemplo) y sin contar los impuestos que pagues tú. '+(nuevo?'Usamos la ocupación media '+(Z[z]?'de '+z:'de Cantabria')+' ('+o+' %), que es de viviendas turísticas: tómalo solo como referencia. ':'')+'Nuestra parte es un presupuesto cerrado, más IVA, que te damos antes de empezar, junto con esta misma cuenta hecha con tus datos.</p>';
   }
 }
 function result(){
