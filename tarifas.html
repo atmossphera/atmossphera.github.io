@@ -371,6 +371,15 @@ a.guide:hover{transform:translateY(-5px);box-shadow:0 12px 28px rgba(31,51,38,.1
 footer{color:#D6CCB2}
 </style>
 <link rel="stylesheet" href="/assets/site.css?v=3">
+<style>
+.gn{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+.gn div{border:1px solid var(--line);border-radius:8px;padding:18px;background:var(--card)}
+.gn span{display:block;color:var(--muted);font-size:.95rem}
+.gn b{display:block;font-size:1.55rem;line-height:1.25;margin-top:4px}
+.gn .y{background:var(--pine);border-color:var(--pine);color:var(--paper)}
+.gn .y span{color:#D6CCB2}
+@media(max-width:760px){.gn{grid-template-columns:1fr;gap:10px}.gn div{padding:14px 16px}}
+</style>
 </head>
 <body>
 
@@ -392,6 +401,16 @@ footer{color:#D6CCB2}
       <a class="btn btn-primary" href="/#contacto">Pide tu diagnóstico gratuito</a>
       <a class="btn btn-ghost" href="/calcula-tu-alojamiento.html">Calcula lo que puede generar</a>
     </div>
+  </div>
+</section>
+
+<section class="sec" id="lo-que-ganas">
+  <div class="wrap">
+    <h2>Lo que importa es lo que te queda a ti</h2>
+    <p class="lead">Una casa de 120 € que alquila 12 noches al mes. Si con nuestro trabajo pasa a 15 noches y a 132 € de media, en un año sería así con la gestión online:</p>
+    <div class="gn" style="max-width:860px;margin-top:32px"><div><span>Ingresarías de más</span><b>5.500 €</b></div><div><span>Nuestra parte</span><b>2.000 €</b></div><div class="y"><span>Te quedarían de más</span><b>3.500 €</b></div></div>
+    <p class="meta" style="max-width:70ch">Es un ejemplo con cifras redondeadas, no una promesa. Nuestra parte es el 10 % de todo lo que ingresa la casa, después de la comisión de la plataforma (15 % en el ejemplo). Sin contar impuestos.</p>
+    <p style="margin-top:22px"><a class="btn btn-primary" href="/calcula-tu-alojamiento.html?tipo=casa">Haz la cuenta con tu casa</a></p>
   </div>
 </section>
 
