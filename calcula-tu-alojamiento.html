@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<script src="/assets/cookies.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calcula tu alojamiento turístico y mira qué haríamos en él</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<meta name="description" content="Elige tu alojamiento en Cantabria, sus habitaciones y tu precio. Verás lo que genera, qué mejoraríamos paso a paso y cuánto costaría la gestión.">
+<meta name="geo.region" content="ES-CB">
+<meta name="geo.placename" content="Cantabria">
+<link rel="canonical" href="https://atmosspherastudio.com/calcula-tu-alojamiento.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Atmossphera Studio">
+<meta property="og:title" content="Calcula tu alojamiento turístico y mira qué haríamos en él">
+<meta property="og:description" content="Elige tu alojamiento en Cantabria, sus habitaciones y tu precio. Verás lo que genera, qué mejoraríamos paso a paso y cuánto costaría la gestión.">
+<meta property="og:url" content="https://atmosspherastudio.com/calcula-tu-alojamiento.html">
+<meta property="og:image" content="https://atmosspherastudio.com/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Calcula tu alojamiento turístico y mira qué haríamos en él">
+<meta name="twitter:description" content="Elige tu alojamiento en Cantabria, sus habitaciones y tu precio. Verás lo que genera, qué mejoraríamos paso a paso y cuánto costaría la gestión.">
+<meta name="twitter:image" content="https://atmosspherastudio.com/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Big+Shoulders+Display:wght@800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--fog:#E7ECE3;--paper:#F3F6EF;--card:#FBFCF9;--pine:#1E3A2C;--moss:#3E6B4E;--sage:#8CA187;
+--ink:#20302A;--muted:#5B6B60;--line:#CFD8CB;--amber:#E0A64B;--maxw:1120px;
+--serif:"Fraunces",Georgia,serif;--sans:"Instrument Sans",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--fog);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;letter-spacing:-.01em;margin:0}
+p{margin:0 0 1rem}
+a{color:inherit}
+img{max-width:100%}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.eyebrow{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--moss);font-weight:600;margin-bottom:1rem}
+.sec{padding:88px 0}
+.sec h2{font-size:clamp(1.9rem,4vw,2.7rem);max-width:20ch}
+.lead{font-size:1.1rem;color:var(--muted);max-width:62ch;margin-top:1.1rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font-weight:600;font-size:.95rem;padding:.85rem 1.5rem;border-radius:100px;border:1px solid transparent;cursor:pointer;text-decoration:none;transition:.25s}
+.btn-primary{background:var(--pine);color:#F3F6EF}
+.btn-primary:hover{background:#152a20;transform:translateY(-2px);box-shadow:0 8px 22px rgba(30,58,44,.22)}
+.btn-ghost{background:transparent;color:var(--pine);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--pine);transform:translateY(-2px)}
+:focus-visible{outline:2.5px solid var(--moss);outline-offset:3px;border-radius:4px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.16,.84,.44,1),transform .7s cubic-bezier(.16,.84,.44,1)}
+.rv.in{opacity:1;transform:none}
+.rv-d1{transition-delay:.08s}.rv-d2{transition-delay:.16s}.rv-d3{transition-delay:.24s}
+header.nav{position:sticky;top:0;z-index:50;background:rgba(231,236,227,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:66px}
+.brand{display:flex;align-items:center;gap:.6rem;white-space:nowrap;font-family:"Montserrat",var(--sans);font-weight:600;font-size:1.08rem;text-decoration:none}
+.brand img{height:26px;width:auto;display:block}
+.menu{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+.menu a{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;text-decoration:none;opacity:.72;transition:.2s}
+.menu a:hover{opacity:1;color:var(--pine)}
+.nav-cta{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;text-decoration:none;padding:.55rem 1.05rem;border:1px solid var(--pine);border-radius:100px;color:var(--pine);transition:.25s}
+.nav-cta:hover{background:var(--pine);color:var(--paper)}
+.burger{display:none;background:none;border:0;cursor:pointer;padding:6px}
+.burger span{display:block;width:22px;height:2px;background:var(--pine);margin:4px 0}
+.crumbs{display:flex;align-items:center;gap:.6rem;font-size:.78rem;color:var(--muted);margin-bottom:1.6rem;flex-wrap:wrap}
+.crumbs a{color:var(--moss);text-decoration:none;font-weight:600}
+.crumbs a:hover{color:var(--pine);text-decoration:underline;text-underline-offset:3px}
+.crumbs span[aria-hidden]{color:var(--line)}
+.hero{background:linear-gradient(180deg,#DCE6DB 0%,#E7ECE3 60%,var(--fog) 100%);padding:52px 0 76px}
+.hero h1{font-size:clamp(2.1rem,5vw,3.5rem);max-width:19ch}
+.hero h1 .em{font-style:italic;color:var(--moss)}
+.hero .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:2rem}
+.gbadge{display:inline-flex;align-items:center;gap:.7rem;background:var(--card);border:1px solid var(--line);border-radius:100px;padding:.5rem 1.1rem .5rem .6rem;margin-bottom:1.4rem;text-decoration:none;font-size:.86rem}
+.gbadge .gdot{width:30px;height:30px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;flex:0 0 auto}
+.gbadge .gdot svg{width:16px;height:16px;display:block}
+.gbadge .stars{color:var(--amber);font-size:.9rem}
+.gbadge .gm{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 26px;transition:.35s cubic-bezier(.16,.84,.44,1)}
+.card:hover{transform:translateY(-5px);border-color:var(--sage);box-shadow:0 14px 30px rgba(30,58,44,.09)}
+.card h3{font-size:1.25rem;margin-bottom:.6rem}
+.card p{color:var(--muted);margin:0;font-size:.96rem}
+.svc-list{columns:2;column-gap:52px;margin-top:40px;padding:0}
+.svc-list li{break-inside:avoid;list-style:none;padding:15px 0 15px 32px;position:relative;border-bottom:1px solid var(--line);font-size:1rem}
+.svc-list li::before{content:"";position:absolute;left:0;top:21px;width:13px;height:13px;border-radius:50%;border:2px solid var(--sage)}
+.band{background:var(--pine);color:#EAF0E6;padding:64px 0}
+.band h2{color:#fff;max-width:24ch}
+.band p{color:#C6D3C2;max-width:60ch;margin-top:1rem}
+.band .btn{margin-top:1.6rem;background:var(--paper);color:var(--pine)}
+.faq-list{margin-top:40px;border-top:1px solid var(--line)}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;text-align:left;background:none;border:0;cursor:pointer;padding:22px 44px 22px 0;font-family:var(--serif);font-size:1.15rem;color:var(--ink);position:relative;line-height:1.3}
+.faq-q::after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);font-family:var(--sans);font-size:1.4rem;color:var(--moss);transition:transform .3s}
+.faq-item.open .faq-q::after{transform:translateY(-50%) rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.16,.84,.44,1)}
+.faq-a p{color:var(--muted);margin:0 0 22px;max-width:68ch}
+.zones{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px;padding:0;list-style:none}
+.zones a{display:inline-block;padding:.5rem 1.05rem;border:1px solid var(--line);border-radius:100px;font-size:.88rem;text-decoration:none;background:var(--card);transition:.25s}
+.zones a:hover{border-color:var(--moss);color:var(--pine);transform:translateY(-2px)}
+footer{background:var(--pine);color:#9DB39A;padding:32px 0;font-size:.85rem}
+.footer-in{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.footer-logo img{height:32px;width:auto;display:block;opacity:.92}
+@media(max-width:900px){.menu,.nav-cta{display:none}.burger{display:block}.cards{grid-template-columns:1fr 1fr}.svc-list{columns:1}.sec{padding:64px 0}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Atmossphera Studio",
+          "item": "https://atmosspherastudio.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculadora",
+          "item": "https://atmosspherastudio.com/calcula-tu-alojamiento.html"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://atmosspherastudio.com/calcula-tu-alojamiento.html#app",
+      "name": "Calculadora de alojamientos turísticos en Cantabria",
+      "description": "Elige tu alojamiento en Cantabria, sus habitaciones y tu precio. Verás lo que genera, qué mejoraríamos paso a paso y cuánto costaría la gestión.",
+      "url": "https://atmosspherastudio.com/calcula-tu-alojamiento.html",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "es-ES",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "provider": {
+        "@id": "https://atmosspherastudio.com/#business"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://atmosspherastudio.com/calcula-tu-alojamiento.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿De dónde salen los números?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "De lo que tú escribes. Multiplicamos tu precio medio por las noches ocupadas y los meses que abres. La ocupación de cada zona sale de los alojamientos que seguimos en Cantabria."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Es una previsión de ingresos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. La calculadora enseña lo que generas ahora y un ejemplo de cómo cambiaría el precio según la fecha. Para darte una previsión con criterio necesitamos ver tu anuncio y tu calendario, y eso lo hacemos en el diagnóstico gratuito."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Tengo que dejar mis datos para ver el resultado?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. El resultado sale en la misma página y no guardamos lo que escribes. Solo nos llega si decides enviarlo por WhatsApp o por correo."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style id="exlibris">
+/* ===== Ex Libris: capa de formato sobre la web actual (solo estilo, mismo contenido) ===== */
+:root{
+  --fog:#EAE0C6; --paper:#F2EBD8; --card:#F6F0E0;
+  --pine:#1F3326; --moss:#6E2A2A; --sage:#C2A15A; --sea:#4A5A4F;
+  --ink:#1F3326; --muted:#4A5A4F; --line:#CBBF9E;
+  --clay:#6E2A2A; --amber:#C2A15A; --good:#6E2A2A;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --poster:"Big Shoulders Display","Arial Narrow",sans-serif;
+  --sans:"DM Sans",system-ui,sans-serif;
+  --frame:none;
+}
+body{background:var(--fog)}
+h1,h2,h3{letter-spacing:-.01em;font-weight:600}
+.sec-ttl .em,.sec-ttl em,h1 .em{font-style:italic;color:var(--moss)}
+.eyebrow{font-family:var(--poster);font-weight:800;font-size:.95rem;letter-spacing:.18em;color:var(--moss)}
+
+/* botones rectos, como en los posts */
+.btn,.nav-cta{border-radius:6px}
+.btn-primary{background:var(--moss);color:#F2EBD8}
+.btn-primary:hover{background:#5a2222;box-shadow:none}
+.btn-ghost{border-color:var(--pine)}
+.nav-cta{border-color:var(--moss);color:var(--moss)}
+.nav-cta:hover{background:var(--moss);color:#F2EBD8}
+
+/* cabecera */
+header.nav{background:rgba(234,224,198,.94);border-bottom:1px solid var(--pine)}
+.menu a{font-size:.8rem;letter-spacing:.12em}
+.menu a::after{background:var(--moss)}
+.progress{background:var(--moss)}
+
+/* portada: pliego con doble filete y foto con doble filete */
+.hero{background:var(--fog)}
+
+.hero h1{font-size:clamp(2.2rem,3.8vw,3.2rem);line-height:1.06}
+.hero-media{max-width:460px;justify-self:center;width:100%}
+.hero-media img{border-radius:14px;aspect-ratio:4/5;object-fit:cover;border:0;outline:1.5px solid var(--pine);outline-offset:10px;box-shadow:0 18px 40px rgba(20,40,30,.20),0 4px 10px rgba(20,40,30,.10)}
+.gbadge{background:transparent;border:0;padding-left:0}
+.gbadge:hover{box-shadow:none}
+
+
+/* cifras en DM Sans para que se lean bien (IM Fell usa números antiguos) */
+.hero-stats .s .n,.band .big,.mk .n,.rrow .v,.field label b,.step .st-n,.updelta .pct{font-family:var(--sans);font-weight:500}
+.hero-stats .s .n,.band .big,.mk .n{font-family:var(--poster);font-weight:800}
+.hero-stats .s .n{color:var(--moss);font-size:2.5rem}
+.hero-stats{border-top:1px solid var(--pine);padding-top:26px}
+
+/* franja y bandas oscuras */
+.strip{background:var(--pine);color:#EAE0C6;border-block:1px solid #142219}
+.strip span{font-family:var(--poster);font-weight:800;letter-spacing:.24em}
+.band{background:var(--pine);color:#EAE0C6}
+.band .big{color:var(--amber)}
+.band p{color:#D6CCB2}
+.band .btn{background:#EAE0C6;color:var(--pine)}
+
+/* tarjetas: esquinas rectas y doble filete */
+.pillar,.mk,.calc-panel,.result,.pcard,.zcard,.tile{border-radius:8px;border:1.5px solid var(--pine);box-shadow:none;background:var(--card)}
+.pillar:hover,.mk:hover,.pcard:hover,.zcard:hover{box-shadow:0 12px 28px rgba(31,51,38,.12);border-color:var(--pine)}
+.pillar .num{font-style:italic;font-size:1.3rem}
+.tile.offer{background:var(--paper)}
+.tile .tag,.calc-panel .cap,.pcard .role,.zcard .zl{color:var(--moss)}
+
+/* calculadora */
+.rrow{border-bottom-color:var(--line)}
+.rrow.up{background:#EFE4C6}
+.rrow.up .v{color:var(--moss)}
+.bar.a>i{background:var(--sea)}
+.bar.b>i{background:var(--moss)}
+input[type=range]{background:var(--line)}
+input[type=range]::-webkit-slider-thumb{background:var(--moss);border-color:var(--card)}
+input[type=range]::-moz-range-thumb{background:var(--moss);border-color:var(--card)}
+
+/* reseñas */
+.revs{background:var(--pine);color:#EAE0C6}
+.revs h2{color:#EAE0C6}
+.revs .eyebrow{color:var(--amber)}
+.revs .lead{color:#D6CCB2}
+.rev-hero{background:#182a20;border:1.5px solid var(--amber);border-radius:8px;box-shadow:none}
+.rev-hero .q{color:#EAE0C6;font-style:italic}
+.rev{border-radius:8px;border-color:rgba(194,161,90,.45);background:transparent}
+.rev:hover{border-color:var(--amber);background:rgba(234,224,198,.04)}
+.rev p{color:#E2D9C1}
+.rev .who,.rev-hero .who{color:var(--amber)}
+.revs-cta .btn-primary{background:#EAE0C6;color:var(--pine)}
+
+/* equipo: fotos en arco */
+.pcard .ph{border-radius:8px;height:130px;border:0;outline:1.5px solid var(--pine);outline-offset:5px;padding:0;background:var(--card);overflow:hidden;box-shadow:0 8px 18px rgba(20,40,30,.18)}
+.pcard .ph img{border-radius:8px}
+.pcard .nm{font-size:1.45rem}
+@media(max-width:560px){.pcard .ph{height:92px}}
+
+/* servicios, proceso, faq, zonas */
+.svc-list li{border-bottom-color:var(--line)}
+.svc-list li::before{border-radius:0;transform:rotate(45deg);width:10px;height:10px;border-color:var(--moss);top:24px}
+.svc-list li:hover::before{background:var(--moss)}
+.steps{border-top:2px solid var(--pine)}
+.step{border-bottom-color:var(--pine)}
+.step .st-n{color:var(--amber);font-size:1.6rem}
+.faq-list{border-top:2px solid var(--pine)}
+.faq-item{border-bottom-color:var(--pine)}
+.faq-q::after{color:var(--moss)}
+.zcard .zn{font-size:1.35rem}
+
+/* instagram */
+.ig-grid a{border-radius:6px;overflow:hidden;border-color:var(--pine)}
+
+/* pie */
+footer{background:var(--pine);color:#D6CCB2}
+
+</style>
+<style id="exlibris-guias">
+/* Ex Libris aplicado a páginas de guía */
+.hero{background:var(--fog);border-bottom:1px solid var(--pine)}
+.crumbs a{color:var(--moss)}
+.crumbs span[aria-hidden]{color:var(--sage)}
+.meta{font-size:.85rem;color:var(--muted);margin-top:1rem}
+.sec.alt{background:var(--paper);border-block:1px solid var(--pine)}
+.card{border-radius:8px;border:1.5px solid var(--pine);background:var(--card);box-shadow:none}
+.card:hover{border-color:var(--pine);box-shadow:0 12px 28px rgba(31,51,38,.12)}
+.card h3{font-weight:600}
+.steps{border-top:2px solid var(--pine)}
+.stepx{border-bottom-color:var(--pine)}
+.stepx .n{font-family:var(--poster);font-weight:800;color:var(--amber);font-size:1.8rem}
+.warn{background:var(--paper);border-left:3px solid var(--moss);border-radius:0 8px 8px 0}
+.warn p{color:var(--ink)}
+.faq-list{border-top:2px solid var(--pine)}
+.faq-item{border-bottom-color:var(--pine)}
+.faq-q{font-weight:600}
+.faq-q::after{color:var(--moss)}
+.doc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
+.doc-grid .card ul{margin:.4rem 0 0;padding:0;list-style:none}
+.doc-grid .card li{position:relative;padding:8px 0 8px 22px;border-bottom:1px solid var(--line);color:var(--muted);font-size:.95rem}
+.doc-grid .card li:last-child{border-bottom:0}
+.doc-grid .card li::before{content:"";position:absolute;left:2px;top:16px;width:8px;height:8px;border:1.5px solid var(--moss);transform:rotate(45deg)}
+.fines{width:100%;max-width:620px;border-collapse:collapse;margin-top:36px;font-size:1rem}
+.fines th,.fines td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--pine)}
+.fines th{font-family:var(--poster);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;color:var(--moss)}
+.fines td:last-child{font-weight:600;color:var(--moss);white-space:nowrap}
+.errs{margin-top:36px;padding:0;list-style:none;max-width:760px}
+.errs li{padding:18px 0 18px 34px;border-bottom:1px solid var(--line);position:relative;color:var(--muted)}
+.errs li b{color:var(--ink)}
+.errs li::before{content:"✕";position:absolute;left:4px;top:18px;color:var(--moss);font-weight:600}
+.guides{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
+.guide{display:flex;flex-direction:column;text-decoration:none;color:inherit;border-radius:8px;border:1.5px solid var(--pine);background:var(--card);padding:30px 26px;transition:.35s cubic-bezier(.16,.84,.44,1)}
+a.guide:hover{transform:translateY(-5px);box-shadow:0 12px 28px rgba(31,51,38,.12)}
+.guide .gn{font-family:var(--serif);font-style:italic;font-weight:600;font-size:1.3rem;color:var(--amber)}
+.guide .gc{font-family:var(--poster);font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:.8rem;color:var(--moss);margin-top:14px}
+.guide h3{font-size:1.35rem;margin:.4rem 0 .6rem}
+.guide p{color:var(--muted);font-size:.96rem;flex:1;margin:0}
+.guide .gl{margin-top:20px;font-weight:600;font-size:.9rem;color:var(--moss)}
+.guide.feat{grid-column:1/-1;background:var(--pine);color:#EAE0C6;border-color:var(--pine);padding:40px}
+.guide.feat h3{color:#EAE0C6;font-size:clamp(1.6rem,3vw,2.1rem);max-width:26ch}
+.guide.feat p{color:#D6CCB2;max-width:62ch}
+.guide.feat .gc,.guide.feat .gl{color:var(--amber)}
+.guide.soon{opacity:.62}
+.guide.soon .gl{color:var(--muted);font-weight:500}
+@media(max-width:900px){.doc-grid,.guides{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.doc-grid,.guides{grid-template-columns:1fr}.guide.feat{padding:30px 24px}}
+</style>
+<style id="menu-current">
+.menu{gap:30px}.menu a{position:relative;color:var(--ink)}.menu a::after{content:"";position:absolute;left:0;right:100%;bottom:-5px;height:1.5px;background:var(--moss);transition:right .3s}.menu a:hover::after,.menu a[aria-current="page"]::after{right:0}
+.menu a[aria-current="page"]{opacity:1;color:var(--moss)}
+@media(min-width:901px){.nav-in{position:relative}.nav-in>nav{position:absolute;left:50%;transform:translateX(-50%)}}
+.plan.best{background:var(--paper);border-color:var(--moss)}
+.cant-out{fill:var(--paper);stroke:var(--pine)}
+.tooltip{background:var(--pine);color:#EAE0C6}.tooltip b,.tooltip .tl em{color:#F2EBD8}.tooltip .tl{color:#D6CCB2}
+.about{background:var(--pine);color:#EAE0C6}.about h2,.about-card .q{color:#F2EBD8}.about .lead{color:#D6CCB2}
+.about-card{background:#182a20;border:1.5px solid var(--amber);border-radius:8px}.about-card .who{color:var(--amber)}
+.band h2,.band h3{color:#F2EBD8}.band .big{color:var(--amber)}
+footer{color:#D6CCB2}
+</style>
+<link rel="stylesheet" href="/assets/site.css?v=3">
+</head>
+<body>
+
+<header class="sh">
+  <div class="sh-in">
+    <a class="sh-brand" href="/" aria-label="Atmossphera Studio, inicio"><img src="/logo-icon-green.png" alt="" width="46" height="21">Atmossphera Studio</a>
+    <a class="sh-cta" href="/#contacto">Contáctanos</a>
+  </div>
+</header>
+
+<section class="hero" style="padding-bottom:44px">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Migas de pan">
+      <a href="/">Atmossphera Studio</a><span aria-hidden="true">/</span><span>Calculadora</span>
+    </nav>
+    <h1>Tu alojamiento en números, <span class="em">y qué haríamos con él</span></h1>
+    <p class="lead">Elige qué tienes, cuántas habitaciones son y a qué precio alquilas. Verás lo que genera, un plan paso a paso y lo que costaría la gestión.</p>
+  </div>
+</section>
+<style>
+.cx{max-width:860px;scroll-margin-top:104px}
+.cx-bar{display:flex;align-items:center;gap:14px;margin-bottom:26px;font-size:.88rem;color:var(--muted)}
+.cx-bar i{flex:1;height:4px;border-radius:4px;background:var(--line);overflow:hidden;display:block}
+.cx-bar i b{display:block;height:100%;width:25%;background:var(--moss);transition:width .35s}
+.cx fieldset{border:0;margin:0;padding:0;min-width:0}
+.cx [hidden]{display:none!important}
+.cx h2{outline:0;max-width:26ch;margin-bottom:26px}
+.cx-types{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cx-t{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:22px 20px;cursor:pointer;transition:.2s}
+.cx-t:hover,.cx-t[aria-pressed=true]{border-color:var(--moss);box-shadow:0 10px 24px rgba(31,51,38,.1)}
+.cx-t svg{width:44px;height:44px;fill:none;stroke:var(--moss);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:block;margin-bottom:12px}
+.cx-t strong{display:block;font-family:var(--serif);font-size:1.2rem;line-height:1.2}
+.cx-t span{display:block;color:var(--muted);font-size:.92rem;margin-top:4px}
+.cx-f{display:grid;grid-template-columns:1fr 1fr;gap:26px 32px}
+.cx-f label,.cx-f .lb{display:block;font-weight:600;margin-bottom:8px}
+.cx-f select,.cx-f input[type=number]{width:100%;min-height:50px;font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:0 14px}
+.cx-f input[type=range]{width:100%;height:32px;accent-color:#6E2A2A;background:transparent}
+.cx-f small{display:block;color:var(--muted);margin-top:6px}
+.cx-st{display:flex;gap:8px}
+.cx-st input{text-align:center;-moz-appearance:textfield}
+.cx-st input::-webkit-inner-spin-button{display:none}
+.cx-st button{flex:0 0 50px;min-height:50px;font-size:1.4rem;color:var(--moss);background:var(--card);border:1.5px solid var(--line);border-radius:8px;cursor:pointer}
+.cx-nav{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.cx-nav button{font-family:inherit}
+.cx-box{background:var(--card);border:1.5px solid var(--pine);border-radius:8px;padding:26px;margin-bottom:20px}
+.cx-box h3{font-size:1.35rem;margin-bottom:12px}
+.cx-box p{color:var(--muted);margin:0 0 10px}
+.cx-box p:last-child{margin:0}
+.cx-big{font-family:var(--sans);font-size:2.2rem;font-weight:600;color:var(--moss);line-height:1.15}
+.cx-pr{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.cx-pr div{background:var(--paper);border-radius:8px;padding:14px}
+.cx-pr b{display:block;font-size:1.4rem;color:var(--moss)}
+.cx-pr span{font-size:.88rem;color:var(--muted)}
+.cx-pl{list-style:none;margin:16px 0 0;padding:0;counter-reset:p}
+.cx-pl li{counter-increment:p;position:relative;padding:14px 0 14px 46px;border-top:1px solid var(--line)}
+.cx-pl li::before{content:counter(p);position:absolute;left:4px;top:11px;font-family:var(--serif);font-size:1.6rem;line-height:1.2;color:var(--moss)}
+.cx-pl b{display:block}
+.cx-pl span{color:var(--muted)}
+.cx-two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+.cx-two>div{border:1px solid var(--line);border-radius:8px;padding:16px}
+.cx-two b{display:block}
+.cx-two em{display:block;font-style:normal;font-size:1.35rem;font-weight:600;margin:4px 0}
+.cx-two span{font-size:.9rem;color:var(--muted)}
+@media(max-width:760px){.cx-types{grid-template-columns:1fr 1fr;gap:12px}.cx-t{padding:16px 14px}.cx-f,.cx-two{grid-template-columns:1fr}.cx-pr{grid-template-columns:1fr 1fr}.cx-box{padding:20px 18px}.cx-nav .btn{flex:1 1 auto;justify-content:center}}
+</style>
+<section class="sec" id="calculadora">
+  <div class="wrap">
+    <noscript><p class="lead">Para usar la calculadora necesitas JavaScript. También puedes <a href="/#contacto">escribirnos</a> y te hacemos los números.</p></noscript>
+    <div class="cx" id="cx" hidden>
+      <div class="cx-bar"><span id="cxn" aria-live="polite">Paso 1 de 4</span><i aria-hidden="true"><b id="cxb"></b></i></div>
+
+      <fieldset data-s="1">
+        <h2 tabindex="-1">¿Qué tipo de alojamiento tienes?</h2>
+        <div class="cx-types">
+          <button type="button" class="cx-t" data-t="casa"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 23 24 8l18 15M11 20v20h26V20M20 40V28h8v12"/></svg><strong>Casa o piso vacacional</strong><span>Una vivienda que se alquila entera</span></button>
+          <button type="button" class="cx-t" data-t="rural"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 24 17 13l13 11M8 21v19h18V21M14 40V30h6v10M38 40V28M38 28c-6 0-7-5-5-8 0-5 3-8 5-8s5 3 5 8c2 3 1 8-5 8z"/></svg><strong>Casa rural</strong><span>Entera o por habitaciones</span></button>
+          <button type="button" class="cx-t" data-t="aptos"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 41V8h20v33M29 19h10v22M5 41h38M15 15h2M22 15h2M15 22h2M22 22h2M15 29h2M22 29h2M17 41v-6h5v6"/></svg><strong>Apartamentos turísticos</strong><span>Varias unidades</span></button>
+          <button type="button" class="cx-t" data-t="hotel"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 38V14M6 32h36v6M42 32v-5a5 5 0 0 0-5-5H20v10M13 27a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/></svg><strong>Hotel o posada</strong><span>Se vende por habitaciones</span></button>
+          <button type="button" class="cx-t" data-t="otro"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 40 24 9l19 31zM24 24l-8 16h16zM24 9l3-4M24 9l-3-4"/></svg><strong>Albergue o camping</strong><span>Plazas, parcelas o cabañas</span></button>
+        </div>
+      </fieldset>
+
+      <fieldset data-s="2" hidden>
+        <h2 tabindex="-1">Cuéntanos cómo es</h2>
+        <div class="cx-f">
+          <div id="cxmodo"><label for="xm">¿Cómo la alquilas?</label><select id="xm"><option value="entera">Entera</option><option value="hab">Por habitaciones</option></select></div>
+          <div><label for="xz">¿Dónde está?</label><select id="xz"></select></div>
+          <div><label for="xu" id="xul">¿Cuántas habitaciones tiene?</label><div class="cx-st"><button type="button" data-d="-1" aria-label="Quitar una">−</button><input id="xu" type="number" inputmode="numeric" min="1" max="200" value="3"><button type="button" data-d="1" aria-label="Añadir una">+</button></div></div>
+          <div><label for="xo">¿Cuántos meses abres al año? <span id="xov">12</span></label><input id="xo" type="range" min="1" max="12" value="12"></div>
+        </div>
+        <div class="cx-nav"><button type="button" class="btn btn-ghost" data-b>Atrás</button><button type="button" class="btn btn-primary" data-n>Siguiente</button></div>
+      </fieldset>
+
+      <fieldset data-s="3" hidden>
+        <h2 tabindex="-1">¿Cómo te va ahora?</h2>
+        <div class="cx-f">
+          <div><label for="xp" id="xpl">Precio medio por noche (€)</label><input id="xp" type="number" inputmode="numeric" min="10" max="5000" value="120"><small>Una cifra aproximada vale.</small></div>
+          <div><label for="xc" id="xcl">Noches ocupadas al mes: <span id="xcv">12 de 30</span></label><input id="xc" type="range" min="0" max="30" value="12"><small>Media de los meses que abres.</small></div>
+          <div><label for="xh">¿Cómo pones los precios?</label><select id="xh"><option>El mismo casi todo el año</option><option>Dos o tres precios por temporada</option><option>Los cambio a mano a menudo</option><option>Uso una herramienta de precios</option><option>Todavía no alquilo</option></select></div>
+          <div><label for="xr">¿Cómo llevas las reservas?</label><select id="xr"><option>En papel o de cabeza</option><option>En una hoja de cálculo o un calendario del móvil</option><option>Con un programa de reservas</option></select></div>
+        </div>
+        <div class="cx-nav"><button type="button" class="btn btn-ghost" data-b>Atrás</button><button type="button" class="btn btn-primary" data-n>Ver mi resultado</button></div>
+      </fieldset>
+
+      <div data-s="4" hidden>
+        <h2 tabindex="-1">Tu resultado</h2>
+        <div id="cxr"></div>
+        <div class="cx-nav"><a class="btn btn-primary" id="cxw" target="_blank" rel="noopener">Enviar por WhatsApp</a><a class="btn btn-ghost" id="cxe">Enviar por correo</a><button type="button" class="btn btn-ghost" data-b>Cambiar datos</button></div>
+        <p class="meta">Lo que escribes aquí se queda en tu navegador. Solo nos llega si pulsas enviar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},R=$('cx'),T=null,step=1;
+/* Ocupación media por zona: los mismos datos propios publicados en /mercado.html */
+var Z={'Comillas':37,'San Vicente de la Barquera':46,'Santillana del Mar':57,'Udías':45,'Cabezón de la Sal':68,'Cóbreces':45,'Ruiloba':43,'Oreña':51,'Torrelavega':44,'Suances':0,'Santander':0,'Otra zona de Cantabria':0};
+Object.keys(Z).forEach(function(k){$('xz').add(new Option(k,k))});
+var N={casa:'Casa o piso vacacional',rural:'Casa rural',aptos:'Apartamentos turísticos',hotel:'Hotel o posada',otro:'Albergue o camping'};
+function eu(n){return Math.round(n).toLocaleString('es-ES',{useGrouping:'always'})+' €'}
+function num(i){var e=$(i),v=Math.round(+e.value||0);v=Math.min(+e.max,Math.max(+e.min,v));e.value=v;return v}
+function entera(){return T==='casa'||(T==='rural'&&$('xm').value==='entera')}
+function labels(){
+  $('cxmodo').hidden=T!=='rural';
+  $('xul').textContent=T==='aptos'?'¿Cuántos apartamentos son?':T==='otro'?'¿Cuántas plazas o parcelas tienes?':'¿Cuántas habitaciones tiene?';
+  $('xu').max=T==='otro'?1000:200;
+  $('xpl').textContent='Precio medio por noche'+(entera()?' de la casa entera':T==='aptos'?' de cada apartamento':T==='otro'?' de cada plaza o parcela':' de cada habitación')+' (€)';
+  $('xov').textContent=$('xo').value;
+  $('xcv').textContent=$('xc').value+' de 30';
+}
+function go(n,first){
+  step=n;R.querySelectorAll('[data-s]').forEach(function(s){s.hidden=+s.dataset.s!==n});
+  $('cxn').textContent=n<4?'Paso '+n+' de 4':'Resultado';$('cxb').style.width=n*25+'%';
+  labels();if(n===4)result();
+  if(!first){var h=R.querySelector('[data-s="'+n+'"] h2');h.focus({preventScroll:true});R.scrollIntoView({block:'start',behavior:'auto'});}
+}
+function box(t,h){return '<div class="cx-box"><h3>'+t+'</h3>'+h+'</div>'}
+function plan(e,nuevo){
+  var P=[],r=$('xr').selectedIndex,x=$('xh').selectedIndex,H=T!=='casa'&&!e;
+  if(nuevo)P.push(['Dejarlo listo para alquilar','Licencia, fotos, equipamiento básico y anuncio bien contado antes de abrir el calendario.']);
+  else P.push(['Mirar antes de tocar',H?'Revisamos reservas, precios, canales y reseñas, y vemos cómo trabaja tu equipo. Aquí no cambia nada.':'Revisamos el anuncio, el calendario, los precios y las reseñas, y te decimos por dónde empezar.']);
+  P.push(r===2?['Aprovechar el programa que ya tienes','Comprobamos que esté bien conectado con Booking, Airbnb y tu web, y que no quede nada apuntado aparte.']:[nuevo?'Empezar con un solo calendario':H?'Pasar a un solo calendario':'Juntar las reservas en un calendario',(r===0&&!nuevo?'Del papel a un calendario digital, sin prisa: al principio pueden convivir los dos. ':'')+'Se conecta con Booking, Airbnb y tu web para no vender dos veces la misma noche.']);
+  P.push(x===3?['Afinar los precios','Revisamos las reglas de tu herramienta: mínimos, puentes, última hora y estancia mínima.']:['Poner precio a cada noche','Según la temporada, el día de la semana, los eventos y los alojamientos parecidos.'+(H?' Las tarifas acordadas con clientes de siempre se respetan.':' Con un mínimo que decides tú.')]);
+  P.push(H?['Vender más directo','Web con reservas, fichas y fotos al día, y ventajas para quien reserva contigo.']:['Mejorar el anuncio','Título, fotos y descripción, y abrir los canales donde todavía no estás.']);
+  P.push(['Quitar tareas repetidas',H?'Mensajes automáticos, registro de viajeros, avisos de limpieza y peticiones de reseña.':'Mensajes de llegada y salida, registro de viajeros y seguimiento de las reseñas.']);
+  return '<p>Una cosa detrás de otra, cuando la anterior ya funciona:</p><ol class="cx-pl">'+P.map(function(a){return '<li><b>'+a[0]+'</b><span>'+a[1]+'</span></li>'}).join('')+'</ol>'+(T==='hotel'||T==='aptos'||H&&T==='rural'?'<p style="margin-top:14px"><a href="/digitalizar-hotel-pequeno.html">Así digitalizamos un hotel pequeño, fase a fase</a>.</p>':'');
+}
+function result(){
+  var p=num('xp'),u=num('xu'),m=+$('xo').value,c=+$('xc').value,z=$('xz').value,e=entera(),k=e?1:u;
+  var nuevo=$('xh').value==='Todavía no alquilo',year=p*c*m*k,h='';
+  if(!nuevo)h+=box('Lo que generas ahora','<div class="cx-big">'+eu(year)+' al año</div><p>Con '+p+' € de media'+(k>1?', '+k+(T==='aptos'?' apartamentos':T==='otro'?' plazas o parcelas':' habitaciones'):'')+' y '+c+' noches ocupadas al mes'+(m<12?' durante '+m+(m>1?' meses':' mes'):'')+'. Antes de comisiones e impuestos.</p>'+(c<30?'<p><strong>Una noche más al mes</strong>'+(k>1?(T==='aptos'?' en cada uno':' en cada una'):'')+' al mismo precio son '+eu(p*m*k)+' más al año.</p>':''));
+  if(e){var o=Z[z]||45,mine=Math.round(c/30*100);h+=box('Cómo está tu zona','<p>'+(Z[z]?'En <strong>'+z+'</strong>, los alojamientos que seguimos tienen':'De tu zona no tenemos un dato propio. En el conjunto de Cantabria, los alojamientos que seguimos tienen')+' una ocupación media del <strong>'+o+' %</strong>.'+(nuevo?'':' La tuya es del <strong>'+mine+' %</strong> en los meses que abres.')+'</p><p>'+(nuevo?'Es una referencia para empezar, no lo que vas a conseguir.':mine<o?'Hay hueco para mirar el precio, la estancia mínima y el anuncio.':'Estás en la media o por encima. Lo que conviene revisar es si cobras poco en las fechas buenas.')+' Datos propios, en <a href="/mercado.html">mercado</a>.</p>');}
+  var q=[['Martes de febrero',.75],['Sábado de mayo',1.1],['Puente',1.35],['Semana de agosto',1.5]].map(function(x){return '<div><span>'+x[0]+'</span><b>'+(p<40?Math.round(p*x[1]):Math.round(p*x[1]/5)*5)+' €</b></div>'}).join('');
+  h+=box('Qué haríamos en tu alojamiento',plan(e,nuevo));
+  h+=box('Cómo se movería tu precio','<p>En vez de '+p+' € siempre, cada noche lleva el suyo:</p><div class="cx-pr">'+q+'</div><p>Es un ejemplo para entender la idea, no una previsión. Los precios reales salen de tu zona, la fecha y los alojamientos parecidos. <a href="/precio-dinamico-alquiler-vacacional.html">Así funciona el precio dinámico</a>.</p>');
+  if(e){var net=year*.85;h+=box('Lo que cobraríamos','<div class="cx-two"><div><b>Gestión online, 10 %</b>'+(nuevo?'':'<em>'+eu(net*.1)+' al año</em>')+'<span>Anuncio, precios, reservas, mensajes y reseñas.</span></div><div><b>Gestión integral, 20 %</b>'+(nuevo?'':'<em>'+eu(net*.2)+' al año</em>')+'<span>Todo eso, más la llegada en persona, la limpieza y el jardín.</span></div></div><p style="margin-top:14px">'+(nuevo?'Se calcula':'Calculado con lo que generas ahora,')+' después de descontar la comisión de la plataforma'+(nuevo?'':' (aquí, un 15 % de ejemplo)')+'. Sin cuota de alta ni permanencia. <a href="/tarifas.html">Ver tarifas</a>.</p>');}
+  else h+=box('Lo que cobraríamos','<p>Depende del tamaño y de lo que quieras delegar. Miramos tus precios, tus canales y tus reseñas, y te damos <strong>un presupuesto cerrado</strong>. El diagnóstico es gratuito.</p>'+(T==='otro'?'<p>Los albergues y campings los estudiamos uno a uno. Si no podemos ayudarte bien, te lo decimos.</p>':'<p><a href="/gestion-hotelera-cantabria.html">Qué incluye la gestión hotelera</a>.</p>'));
+  $('cxr').innerHTML=h;
+  var t='Hola, he usado la calculadora de vuestra web.\n- Alojamiento: '+N[T]+(T==='rural'?(e?' (entera)':' (por habitaciones)'):'')+'\n- Zona: '+z+'\n- '+(T==='aptos'?'Apartamentos':T==='otro'?'Plazas o parcelas':'Habitaciones')+': '+u+'\n- Meses abierto: '+m+'\n- Precio medio: '+p+' €\n'+(nuevo?'- Todavía no alquilo':'- Noches ocupadas al mes: '+c+'\n- Precios: '+$('xh').value)+'\n- Reservas: '+$('xr').value+'\nMe gustaría recibir el diagnóstico gratuito.';
+  $('cxw').href='https://wa.me/34674671643?text='+encodeURIComponent(t);
+  $('cxe').href='mailto:info@atmosspherastudio.com?subject='+encodeURIComponent('Diagnóstico gratuito')+'&body='+encodeURIComponent(t);
+}
+R.addEventListener('click',function(ev){
+  var b=ev.target.closest('button');if(!b)return;
+  if(b.dataset.t){if(T!==b.dataset.t){T=b.dataset.t;$('xu').value={casa:3,rural:5,aptos:6,hotel:15,otro:40}[T];$('xp').value={casa:120,rural:200,aptos:90,hotel:80,otro:25}[T];}
+    R.querySelectorAll('.cx-t').forEach(function(x){x.setAttribute('aria-pressed',x===b)});go(2)}
+  else if(b.dataset.d){$('xu').value=num('xu')+(+b.dataset.d);num('xu')}
+  else if('n' in b.dataset){num('xu');if(step===3)num('xp');go(step+1)}
+  else if('b' in b.dataset)go(step-1);
+});
+R.addEventListener('input',labels);
+R.hidden=false;go(1,true);
+var q=new URLSearchParams(location.search).get('tipo'),qb=q&&N.hasOwnProperty(q)&&R.querySelector('[data-t="'+q+'"]');if(qb)setTimeout(function(){qb.click()},60);
+})();
+</script>
+
+<section class="sec" style="background:var(--paper)">
+  <div class="wrap">
+    <div class="eyebrow rv">Qué hacemos</div>
+    <h2 class="rv rv-d1">Cada alojamiento empieza por un sitio distinto</h2>
+    <div class="cards">
+      <div class="card rv"><h3>Casa o piso vacacional</h3><p>Casi siempre por el anuncio y el precio. Después, los mensajes, la llegada y las reseñas. <a href="/gestion-alquiler-vacacional-cantabria.html">Gestión de alquiler vacacional</a>.</p></div>
+      <div class="card rv rv-d1"><h3>Casa rural</h3><p>Por los puentes y los días de diario, y por decidir si conviene venderla entera o por habitaciones. <a href="/gestion-casas-rurales-cantabria.html">Gestión de casas rurales</a>.</p></div>
+      <div class="card rv rv-d2"><h3>Hotel, posada o apartamentos</h3><p>Por juntar las reservas en un solo calendario. Luego, precio dinámico, más canales y reserva directa. <a href="/digitalizar-hotel-pequeno.html">Digitalizar un hotel pequeño</a>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="eyebrow rv">Dudas frecuentes</div>
+    <h2 class="rv rv-d1">Cómo funciona la calculadora</h2>
+    <div class="faq-list rv rv-d2">
+      <div class="faq-item">
+        <button class="faq-q">¿De dónde salen los números?</button>
+        <div class="faq-a"><p>De lo que tú escribes. Multiplicamos tu precio medio por las noches ocupadas y los meses que abres. La ocupación de cada zona sale de los alojamientos que seguimos en Cantabria.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">¿Es una previsión de ingresos?</button>
+        <div class="faq-a"><p>No. La calculadora enseña lo que generas ahora y un ejemplo de cómo cambiaría el precio según la fecha. Para darte una previsión con criterio necesitamos ver tu anuncio y tu calendario, y eso lo hacemos en el diagnóstico gratuito.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">¿Tengo que dejar mis datos para ver el resultado?</button>
+        <div class="faq-a"><p>No. El resultado sale en la misma página y no guardamos lo que escribes. Solo nos llega si decides enviarlo por WhatsApp o por correo.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="sf" id="foot">
+  <div class="sf-in">
+    <nav class="sf-nav" aria-label="Más información">
+      <a href="/gestion-alquiler-vacacional-cantabria.html">Gestión en Cantabria</a>
+      <a href="/zonas.html">Zonas</a>
+      <a href="/tarifas.html">Tarifas</a>
+      <a href="/taller.html">Taller</a>
+      <a href="/guias.html">Guías</a>
+      <a href="/mercado.html">Mercado</a>
+    </nav>
+    <div class="sf-row">
+      <div class="sf-left"><img class="sf-logo" src="/logo-icon-green.png" alt="Atmossphera Studio" width="40" height="19"><span class="sf-copy">© 2026 Atmossphera Studio. Gestión de alojamientos vacacionales en Cantabria, desde Udías.</span></div>
+      <div class="sf-legal"><a href="/legal/aviso-legal.html">Aviso legal</a><a href="/legal/politica-de-privacidad.html">Política de privacidad</a><a href="/legal/politica-de-cookies.html">Política de cookies</a></div>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){var e=document.querySelectorAll(".rv");if(!("IntersectionObserver" in window)){e.forEach(function(x){x.classList.add("in")});return}
+var o=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");o.unobserve(x.target)}})},{rootMargin:"0px 0px -8% 0px",threshold:.08});
+e.forEach(function(x){o.observe(x)})})();
+(function(){document.querySelectorAll(".faq-q").forEach(function(b){b.addEventListener("click",function(){var i=b.parentElement,a=i.querySelector(".faq-a"),op=i.classList.contains("open");
+document.querySelectorAll(".faq-item.open").forEach(function(o){o.classList.remove("open");o.querySelector(".faq-a").style.maxHeight=null});
+if(!op){i.classList.add("open");a.style.maxHeight=a.scrollHeight+"px"}})})})();
+</script>
+</body>
+</html>
