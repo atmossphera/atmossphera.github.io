@@ -214,4 +214,4 @@ html:not(.tresd) .hilo{display:grid;grid-template-columns:repeat(auto-fit,minmax
 .salto :not(.velo),.salto :not(.velo)::before,.salto :not(.velo)::after{transition:none!important}
 @media(max-width:560px){header.top .wrap{gap:12px;padding-inline:20px}header.top .brand{gap:8px;font-size:15.5px}.top-mas a.top-cta{height:36px;padding:0 13px;font-size:14px}}@media(max-width:345px){header.top .brand{gap:0;font-size:0}}
 /* en móvil el mapa va de fondo, muy suave, detrás del texto */
-@media(max-width:860px){.bou-in{display:block;position:relative;text-align:center}.bou-in>div{position:relative}.bou-m{position:absolute;left:50%;top:50%;width:min(620px,158vw);max-width:none;transform:translate(-50%,-50%);opacity:.26}.bou-t{justify-content:center;gap:8px 20px;font-size:16px}}
+@media(max-width:860px){.bou{overflow-x:clip}.bou-in{display:block;position:relative;text-align:center}.bou-in>div{position:relative}.bou-m{position:absolute;left:50%;top:50%;width:min(620px,158vw);max-width:none;transform:translate(-50%,-50%);opacity:.26}.bou-t{justify-content:center;gap:8px 20px;font-size:16px}}
