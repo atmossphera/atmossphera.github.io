@@ -158,6 +158,13 @@
     crece = gsap.timeline({ paused: true }).from('.monte', { scaleY: 0, transformOrigin: '50% 100%', duration: 1.4, ease: 'power2.out' }, 0).from('.pueblo article>svg', { scaleY: 0, duration: 0.95, ease: 'back.out(1.5)', stagger: 0.22 }, 0.05);
     ScrollTrigger.create({ trigger: pue, start: 'top 40%', onEnter: function () { crece.timeScale(1).play(); } });
     ScrollTrigger.create({ trigger: pue, start: 'top 22%', onLeaveBack: function () { crece.timeScale(1.3).reverse(); }, onEnter: function () { crece.timeScale(1).play(); } });
+  } else {
+    // en el móvil van en lista: cada casa se levanta cuando su fila entra en pantalla, y se baja si se vuelve hacia arriba
+    var filas = $$('.pueblo article'), dibujo = function (e) { return e.querySelector('svg'); };
+    gsap.set(filas.map(dibujo), { scaleY: 0 });
+    ScrollTrigger.batch(filas, { start: 'top 85%', interval: 0.08,
+      onEnter: function (e) { gsap.to(e.map(dibujo), { scaleY: 1, duration: 1.2, ease: 'back.out(1.5)', stagger: 0.28, overwrite: true }); },
+      onLeaveBack: function (e) { gsap.to(e.map(dibujo).reverse(), { scaleY: 0, duration: 0.55, ease: 'power2.in', stagger: 0.12, overwrite: true }); } });
   }
 
   // las reseñas entran una a una, como en una conversación
