@@ -179,7 +179,7 @@
   var pedida = false;
   function carga() {
     if (pedida) return; pedida = true; removeEventListener('scroll', carga);
-    import('/assets/casa/casa.js?v=4').then(function (m) { return m.montar(lienzo, { movil: movil }); }).then(function (c) { casa = c; return casa.lista(); }).then(function () { return document.fonts.ready; }).then(function () { mide(); progreso(); p = meta; pinta(0.016); raiz.classList.add('lista'); cabecera();
+    import('/assets/casa/casa.js?v=5').then(function (m) { return m.montar(lienzo, { movil: movil }); }).then(function (c) { casa = c; return casa.lista(); }).then(function () { return document.fonts.ready; }).then(function () { mide(); progreso(); p = meta; pinta(0.016); raiz.classList.add('lista'); cabecera();
       asienta = function () { progreso(); p = meta; y = null; pinta(0.016); };
       var antes = 0; gsap.ticker.add(function (t) { var dt = Math.min(0.05, t - antes); antes = t; if (visible && !document.hidden) pinta(dt); });
       addEventListener('resize', function () { casa.medir(); mide(); });
