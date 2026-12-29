@@ -107,7 +107,8 @@ html:not(.tresd) .hilo{display:grid;grid-template-columns:repeat(auto-fit,minmax
 
 /* empresa boutique */
 #propietarios,#quienes{position:relative;padding-top:var(--aire)}
-.bou-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px clamp(40px,7vw,112px)}.bou p{color:var(--muted);margin-top:22px;max-width:40em}.bou .bou-g{margin-top:0;font-size:clamp(20px,1.75vw,26px);line-height:1.45;color:var(--pine)}
+.bou-in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px clamp(40px,6vw,96px);align-items:center}.bou-m{width:100%;height:auto;opacity:.8}.bou h2{font-size:clamp(38px,4.4vw,64px);line-height:1.04}
+.bou a{text-decoration:none}.bou .bou-g{text-wrap:pretty;margin-top:20px;max-width:31em;font-size:clamp(18px,1.45vw,21px);line-height:1.5;color:var(--pine)}.bou-t{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:20px;font-size:16.5px;font-weight:500}
 
 /* quiénes */
 .q-top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px clamp(40px,7vw,112px);align-items:end;margin-bottom:56px}.q-top p{color:var(--muted);font-size:18px}
@@ -177,7 +178,7 @@ html:not(.tresd) .hilo{display:grid;grid-template-columns:repeat(auto-fit,minmax
   .pf-cab .wrap,.pf-in{grid-template-columns:1fr}.pf-i{position:static;display:flex;overflow-x:auto;scrollbar-width:none;gap:8px;border:0;margin:0 -20px;padding:0 20px}.pf-i a{flex:none;border:1px solid var(--pine);border-radius:6px;color:var(--pine);padding:10px 14px;font-size:16px}
   .so-in,.so-tres,.so-tal-t{grid-template-columns:1fr}.so-hero{padding-top:104px}.so-hero img{height:min(60svh,460px)}.so-fotos{grid-template-columns:1fr 1fr;margin-top:40px}.so-fotos img{height:52vw}
   .panels{flex-direction:column;height:auto}.panel{flex:none;height:230px;transition:height .7s var(--curva)}.panel.on{height:320px}
-  .bou-in,.q-top,.q-cards,.z-in,.con-in{grid-template-columns:1fr}
+  .q-top,.q-cards,.z-in,.con-in{grid-template-columns:1fr}
   .q-cards article{grid-template-columns:116px 1fr;gap:18px;align-items:start}#opiniones .wrap{grid-template-columns:1fr}
   .wa{padding:24px 20px}.ig-grid{grid-template-columns:repeat(3,1fr)}.ig-grid:empty{aspect-ratio:1.5}.ffaq p{padding-right:0}
 }
@@ -212,3 +213,5 @@ html:not(.tresd) .hilo{display:grid;grid-template-columns:repeat(auto-fit,minmax
 .velo{opacity:0;visibility:hidden;transition:opacity .22s,visibility .22s}.velo.ve{opacity:1;visibility:visible}.velo.ya{transition:none}
 .salto :not(.velo),.salto :not(.velo)::before,.salto :not(.velo)::after{transition:none!important}
 @media(max-width:560px){header.top .wrap{gap:12px;padding-inline:20px}header.top .brand{gap:8px;font-size:15.5px}.top-mas a.top-cta{height:36px;padding:0 13px;font-size:14px}}@media(max-width:345px){header.top .brand{gap:0;font-size:0}}
+/* en móvil el mapa va de fondo, muy suave, detrás del texto */
+@media(max-width:860px){.bou-in{display:block;position:relative;text-align:center}.bou-in>div{position:relative}.bou-m{position:absolute;left:50%;top:50%;width:min(620px,158vw);max-width:none;transform:translate(-50%,-50%);opacity:.26}.bou-t{justify-content:center;gap:8px 20px;font-size:16px}}
