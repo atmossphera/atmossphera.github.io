@@ -206,7 +206,7 @@ html:not(.tresd) .hilo{display:grid;grid-template-columns:repeat(auto-fit,minmax
 /* el pueblo se queda quieto mientras se mira */
 #tu-alojamiento.quieto{padding:0;height:calc(100svh + var(--pausa,12svh))}.quieto>.wrap{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;padding:72px 0 48px}
 @media(max-width:760px){#tu-alojamiento.quieto{--pausa:12svh}.quieto>.wrap{padding:64px 0 0}#tu-alojamiento h2{margin-bottom:20px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+@media(prefers-reduced-motion:reduce){html:not(.mov) *,html:not(.mov) *::before,html:not(.mov) *::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 /* cambio de bloque: se tapa un momento para no ver lo de en medio */
 .velo,.llega body::after{position:fixed;inset:0;z-index:55;background:var(--fog)}.llega body::after{content:""}
 .velo{opacity:0;visibility:hidden;transition:opacity .22s,visibility .22s}.velo.ve{opacity:1;visibility:visible}.velo.ya{transition:none}

@@ -1,7 +1,7 @@
 /* Portada de Atmossphera Studio. Sin JavaScript la página se lee entera; esto añade movimiento, buscador y la casa en 3D. */
 (function () {
   var $ = function (id) { return document.getElementById(id); }, $$ = function (s) { return [].slice.call(document.querySelectorAll(s)); };
-  var raiz = document.documentElement, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, movil = innerWidth <= 860;
+  var raiz = document.documentElement, movil = innerWidth <= 860;
 
   /* ---------- buscador de fechas ---------- */
   (function () {
@@ -62,7 +62,7 @@
   }
   function lleva(a, dura) {
     hasta = performance.now() + (lenis ? dura * 1000 : 700);
-    if (lenis) lenis.scrollTo(a, { duration: dura, easing: function (t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(2 - 2 * t, 2) / 2; } }); else scrollTo({ top: a, behavior: reduce ? 'auto' : 'smooth' });
+    if (lenis) lenis.scrollTo(a, { duration: dura, easing: function (t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(2 - 2 * t, 2) / 2; } }); else scrollTo({ top: a, behavior: 'smooth' });
   }
   function aParada(i) {
     var a = enCasa.getBoundingClientRect().top + scrollY + (i ? pasos[i - 1] : 0) * largo(), lejos = Math.abs(a - scrollY) / innerHeight;
@@ -92,7 +92,9 @@
     lleva(a, dura);
   });
 
-  if (reduce || !window.gsap || !window.ScrollTrigger) { raiz.classList.add('rm'); raiz.classList.remove('llega'); return; }
+  // decisión de Víctor (29 dic 2026): la portada se mueve y la casa va en 3D para todos, también con «reducir movimiento» o ahorro de datos
+  raiz.classList.add('mov');
+  if (!window.gsap || !window.ScrollTrigger) { raiz.classList.add('rm'); raiz.classList.remove('llega'); return; }
 
   /* ---------- movimiento ---------- */
   gsap.registerPlugin(ScrollTrigger); ScrollTrigger.config({ ignoreMobileResize: true });
@@ -174,7 +176,7 @@
   /* ---------- la casa en 3D ---------- */
   var dia = document.querySelector('.dia-esc'), lienzo = $('casa3d');
   var puede = 'WebGL2RenderingContext' in window;
-  if (!dia || !puede || (navigator.connection && navigator.connection.saveData)) return;
+  if (!dia || !puede) return;
   // ritmo: cada mensaje ocupa tanto recorrido como se tarda en leerlo
   var FIN = 7.8, RITMO = [[0, 0]], TOTAL = 0;
   (function () {
