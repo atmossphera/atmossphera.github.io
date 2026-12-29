@@ -193,9 +193,10 @@ html:not(.tresd) .hilo{display:grid;grid-template-columns:repeat(auto-fit,minmax
 .baja{position:fixed;left:50%;bottom:12px;z-index:20;width:42px;height:42px;margin-left:-21px;padding:0;display:grid;place-items:center;border:1px solid currentColor;border-radius:50%;background:none;color:var(--pine);opacity:0;visibility:hidden;cursor:pointer;transition:opacity .35s,visibility .35s,background .2s}
 .baja.ve{opacity:1;visibility:visible}.baja.clara{color:var(--card)}.baja:hover{background:rgba(127,127,110,.28)}
 .baja svg{width:17px;height:17px;animation:baja 2s ease-in-out infinite}@keyframes baja{0%,100%{transform:translateY(-3px)}50%{transform:translateY(3px)}}.rm .baja svg{animation:none}
+.baja span{display:none}.baja.larga{width:auto;height:44px;margin:0;padding:0 16px 0 20px;transform:translateX(-50%);display:flex;align-items:center;gap:9px;border-radius:22px;background:var(--card);border-color:rgba(31,51,38,.35);font:600 15px/1 'DM Sans',sans-serif;color:var(--pine)}.baja.larga span{display:block}.baja.larga:hover{background:#fff}.baja.larga.clara{background:rgba(20,33,28,.72);color:var(--card);border-color:rgba(246,240,224,.5)}.baja.larga.clara:hover{background:var(--pine)}
 /* el pueblo se queda quieto mientras se mira */
-#tu-alojamiento.quieto{padding:0;height:calc(100svh + var(--pausa,30svh))}.quieto>.wrap{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;padding:72px 0 48px}
-@media(max-width:760px){#tu-alojamiento.quieto{--pausa:25svh}.quieto>.wrap{padding:64px 0 0}#tu-alojamiento h2{margin-bottom:20px}}
+#tu-alojamiento.quieto{padding:0;height:calc(100svh + var(--pausa,12svh))}.quieto>.wrap{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;padding:72px 0 48px}
+@media(max-width:760px){#tu-alojamiento.quieto{--pausa:12svh}.quieto>.wrap{padding:64px 0 0}#tu-alojamiento h2{margin-bottom:20px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 /* cambio de bloque: se tapa un momento para no ver lo de en medio */
 .velo,.llega body::after{position:fixed;inset:0;z-index:55;background:var(--fog)}.llega body::after{content:""}

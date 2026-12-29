@@ -46,10 +46,10 @@
   addEventListener('scroll', cabecera, { passive: true }); cabecera();
 
   /* ---------- flecha para seguir bajando ---------- */
-  // sale solo cuando la persona se para en la portada, el pueblo o la casa; al pulsarla se pasa a lo siguiente
-  var flecha = document.createElement('button'), avisa = 0, bloque = $('tu-alojamiento'), pasos = [];
+  // en la portada y el pueblo sale cuando la persona se para; dentro de la casa está siempre, con su nombre; al pulsarla se pasa a lo siguiente
+  var flecha = document.createElement('button'), avisa = 0, bloque = $('tu-alojamiento'), pasos = [], rumbo = null, hasta = 0;
   flecha.type = 'button'; flecha.className = 'baja'; flecha.tabIndex = -1; flecha.setAttribute('aria-hidden', 'true');
-  flecha.innerHTML = '<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2.5v13M3.5 10 9 15.5 14.5 10"/></svg>';
+  flecha.innerHTML = '<span>Siguiente</span><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2.5v13M3.5 10 9 15.5 14.5 10"/></svg>';
   document.body.appendChild(flecha);
   function donde() {
     var H = innerHeight, h = hero.getBoundingClientRect(), u = bloque.getBoundingClientRect(), d = enCasa.getBoundingClientRect();
@@ -58,16 +58,21 @@
     if (raiz.classList.contains('lista') && d.top <= 2 && d.bottom >= H * 1.4) return 'casa';
     return '';
   }
-  function asoma() { var z = donde(); flecha.classList.toggle('clara', z === 'hero' || (z === 'casa' && noche)); flecha.classList.toggle('ve', !!z); }
-  addEventListener('scroll', function () { flecha.classList.remove('ve'); clearTimeout(avisa); avisa = setTimeout(asoma, 1100); }, { passive: true });
+  function asoma() { var z = donde(); flecha.classList.toggle('clara', z === 'hero' || (z === 'casa' && noche)); flecha.classList.toggle('ve', !!z); flecha.classList.toggle('larga', z === 'casa'); }
+  addEventListener('scroll', function () { clearTimeout(avisa); if (donde() === 'casa') asoma(); else { flecha.classList.remove('ve'); avisa = setTimeout(asoma, 1100); } }, { passive: true });
+  ['wheel', 'touchstart', 'keydown'].forEach(function (e) { addEventListener(e, function (v) { if (!flecha.contains(v.target)) rumbo = null; }, { passive: true }); });
   avisa = setTimeout(asoma, 1900);
   flecha.addEventListener('click', function () {
-    var z = donde(), y = scrollY, arriba = function (e) { return e.getBoundingClientRect().top + y; }, a;
+    var z = donde(), y = scrollY, arriba = function (e) { return e.getBoundingClientRect().top + y; }, a, dura;
     if (z === 'hero') a = tl && tl.scrollTrigger && tl.scrollTrigger.progress < 0.5 ? y + (0.82 - tl.scrollTrigger.progress) * (tl.scrollTrigger.end - tl.scrollTrigger.start) : arriba(bloque);
     else if (z === 'pueblo') a = arriba(enCasa);
-    else if (z === 'casa') a = pasos.map(function (f) { return arriba(enCasa) + f * (enCasa.offsetHeight - innerHeight); }).filter(function (v) { return v > y + 60; })[0];
+    else if (z === 'casa') a = pasos.map(function (f) { return arriba(enCasa) + f * (enCasa.offsetHeight - innerHeight); }).filter(function (v) { return v > Math.max(y, performance.now() < hasta && rumbo || 0) + 60; })[0];
     if (!a) return;
-    if (lenis) lenis.scrollTo(a, { duration: Math.max(1.3, Math.min(5, Math.abs(a - y) / innerHeight * 2)), easing: function (t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(2 - 2 * t, 2) / 2; } }); else scrollTo({ top: a, behavior: reduce ? 'auto' : 'smooth' });
+    // si se pulsa varias veces seguidas, cada una suma un paso
+    rumbo = z === 'casa' ? a : null;
+    dura = z === 'pueblo' ? 1.1 : z === 'casa' ? Math.max(0.9, Math.min(2, Math.abs(a - y) / innerHeight * 0.95)) : Math.max(1.3, Math.min(5, Math.abs(a - y) / innerHeight * 2));
+    hasta = performance.now() + (lenis ? dura * 1000 : 700);
+    if (lenis) lenis.scrollTo(a, { duration: dura, easing: function (t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(2 - 2 * t, 2) / 2; } }); else scrollTo({ top: a, behavior: reduce ? 'auto' : 'smooth' });
   });
 
   if (reduce || !window.gsap || !window.ScrollTrigger) { raiz.classList.add('rm'); raiz.classList.remove('llega'); return; }
@@ -75,13 +80,15 @@
   /* ---------- movimiento ---------- */
   gsap.registerPlugin(ScrollTrigger); ScrollTrigger.config({ ignoreMobileResize: true });
   // un giro fuerte de rueda no se salta los bloques: cada zona tiene su velocidad máxima, bajando y subiendo
-  var LENTAS = [['hero', 0.3], ['tu-alojamiento', 0.16], ['dia', 0.27]].map(function (z) { return [$(z[0]), z[1]]; });
+  var LENTAS = [['hero', 0.3], ['tu-alojamiento', 0.36], ['dia', 0.27]].map(function (z) { return [$(z[0]), z[1]]; });
   function frena(d) {
     var tope = 0.45, falta = lenis.targetScroll - lenis.animatedScroll;
     LENTAS.forEach(function (z) { var r = z[0].getBoundingClientRect(); if (r.top < innerHeight * 0.3 && r.bottom > innerHeight * 0.7) tope = z[1]; });
     // al subir por la casa ya se ha leído todo: se pasa mucho más deprisa, pero sin saltarse el pueblo que hay encima
     var c = $('dia').getBoundingClientRect();
     if (d.deltaY < 0 && raiz.classList.contains('tresd') && c.top < 0 && c.bottom > innerHeight * 0.7) { d.deltaY = Math.min(0, Math.max(d.deltaY * 2.6, -1.1 * innerHeight - falta, Math.min(-80, c.top + scrollY - lenis.targetScroll))); return; }
+    // del pueblo hacia abajo la rueda rinde más: ya se ha visto al llegar
+    var u = bloque.getBoundingClientRect(); if (d.deltaY > 0 && u.top <= 2 && u.bottom > innerHeight * 0.3) d.deltaY *= 1.5;
     tope = Math.max(80, tope * innerHeight); d.deltaY = d.deltaY > 0 ? Math.min(d.deltaY, Math.max(0, tope - falta)) : Math.max(d.deltaY, Math.min(0, -tope - falta));
   }
   var lenis = window.Lenis && !movil ? new Lenis({ lerp: 0.11, virtualScroll: frena }) : null;
@@ -163,7 +170,7 @@
   function pinta(dt) {
     var r = progreso(); p += (meta - p) * Math.min(1, dt * 9); if (Math.abs(meta - p) < 0.0005) p = meta;
     var i = 0; while (i < FONDO.length - 2 && p > FONDO[i + 1][0]) i++; var a = FONDO[i], b = FONDO[i + 1], t = Math.max(0, Math.min(1, (p - a[0]) / (b[0] - a[0]))), c = a[1].map(function (v, k) { return Math.round(v + (b[1][k] - v) * t); });
-    if (c.join() !== cieloAntes) { cieloAntes = c.join(); dia.style.backgroundColor = 'rgb(' + c + ')'; bruma.style.setProperty('--cielo', 'rgb(' + c + ')'); } dia.classList.toggle('de-noche', c[0] < 120); var dentro = r.top <= 38 && r.bottom >= 38; var n = dentro && c[0] < 120; if (n !== noche) { noche = n; cabecera(); }
+    if (c.join() !== cieloAntes) { cieloAntes = c.join(); dia.style.backgroundColor = 'rgb(' + c + ')'; bruma.style.setProperty('--cielo', 'rgb(' + c + ')'); } dia.classList.toggle('de-noche', c[0] < 120); var dentro = r.top <= 38 && r.bottom >= 38; var n = dentro && c[0] < 120; if (n !== noche) { noche = n; cabecera(); if (donde() === 'casa') asoma(); }
     casa.ver(p, dt);
     // la conversación sube sola para que el último mensaje quede siempre a la misma altura
     var ult = null; piezas.forEach(function (q) { var ve = p >= q.p; if (ve !== q.ve) { q.ve = ve; q.e.classList.toggle('ve', ve); if (nota && q.p === 6.5) nota.classList.toggle('ve', ve); } if (ve) ult = q; });
@@ -179,7 +186,7 @@
   var pedida = false;
   function carga() {
     if (pedida) return; pedida = true; removeEventListener('scroll', carga);
-    import('/assets/casa/casa.js?v=5').then(function (m) { return m.montar(lienzo, { movil: movil }); }).then(function (c) { casa = c; return casa.lista(); }).then(function () { return document.fonts.ready; }).then(function () { mide(); progreso(); p = meta; pinta(0.016); raiz.classList.add('lista'); cabecera();
+    import('/assets/casa/casa.js?v=5').then(function (m) { return m.montar(lienzo, { movil: movil }); }).then(function (c) { casa = c; return casa.lista(); }).then(function () { return document.fonts.ready; }).then(function () { mide(); progreso(); p = meta; pinta(0.016); raiz.classList.add('lista'); cabecera(); asoma();
       asienta = function () { progreso(); p = meta; y = null; pinta(0.016); };
       var antes = 0; gsap.ticker.add(function (t) { var dt = Math.min(0.05, t - antes); antes = t; if (visible && !document.hidden) pinta(dt); });
       addEventListener('resize', function () { casa.medir(); mide(); });
