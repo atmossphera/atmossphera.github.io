@@ -184,6 +184,22 @@ footer{background:var(--pine);color:#9DB39A;padding:32px 0;font-size:.85rem}
             "@type": "Answer",
             "text": "Nosotros. En la modalidad integral hacemos check-in presencial: recibimos a la familia en la casa el día de llegada, les enseñamos la vivienda y les contamos los mejores rincones de la zona."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Puedo alquilar un piso en Comillas como vivienda turística?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Depende del edificio. El Plan General no permite este uso por encima de plantas con viviendas cuando no ocupa todo el edificio. Antes de nada, pide al ayuntamiento el informe de compatibilidad urbanística."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánto cuesta la gestión de una vivienda turística en Comillas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Un 10 % en gestión online o un 20 % en gestión integral, más IVA, sobre lo que queda después de descontar la comisión de la plataforma. No hay cuota de alta ni permanencia, y no cobramos por noches vacías."
+          }
         }
       ]
     }
@@ -361,6 +377,16 @@ a.guide:hover{transform:translateY(-5px);box-shadow:0 12px 28px rgba(31,51,38,.1
 .band h2,.band h3{color:#F2EBD8}.band .big{color:var(--amber)}
 footer{color:#D6CCB2}
 </style>
+<style id="pueblos">
+.tabla{width:100%;border-collapse:collapse;margin-top:36px;font-size:1rem}
+.tabla th,.tabla td{text-align:left;vertical-align:top;padding:14px 16px 14px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+.tabla thead th{font-family:var(--poster);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;color:var(--moss);border-bottom:2px solid var(--pine)}
+.tabla tbody th{color:var(--ink);font-weight:600;width:22%}
+.nota{font-size:.88rem;color:var(--muted);margin-top:24px;max-width:70ch}
+.card .cifra{display:block;font-family:var(--poster);font-weight:800;font-size:2.6rem;line-height:1;color:var(--moss);margin-bottom:.5rem}
+.sec p a{color:var(--moss)}
+@media(max-width:640px){.tabla thead{position:absolute;left:-9999px}.tabla tr{display:block;padding:16px 0;border-bottom:1px solid var(--line)}.tabla th,.tabla td{display:block;width:auto!important;border:0;padding:2px 0}}
+</style>
 <link rel="stylesheet" href="/assets/site.css?v=3">
 </head>
 <body>
@@ -411,6 +437,56 @@ footer{color:#D6CCB2}
 
 <section class="sec">
   <div class="wrap">
+    <div class="eyebrow rv">Comillas en cifras</div>
+    <h2 class="rv rv-d1">Cerca de 200 viviendas turísticas, y grandes de media</h2>
+    <p class="lead rv rv-d2">En mayo de 2026 el INE contó 197 viviendas turísticas en Comillas, con 1.125 plazas. Salen 5,7 plazas por vivienda, más que en San Vicente, Suances o Santillana. Si tu casa es grande, no destaca por eso: destaca por cómo se vive en ella.</p>
+    <div class="cards">
+      <div class="card rv rv-d0"><span class="cifra">197</span><h3>En mayo de 2026</h3><p>Un año antes eran 212. La oferta ha bajado un poco y no se ha disparado.</p></div>
+      <div class="card rv rv-d1"><span class="cifra">150</span><h3>En noviembre de 2025</h3><p>Parte de los anuncios se retira al acabar el verano. Quien sigue abierto compite con menos casas.</p></div>
+      <div class="card rv rv-d2"><span class="cifra">5,7</span><h3>Plazas por vivienda</h3><p>Mesa para todos, dos baños y sitio para aparcar pesan más aquí que otra foto de la playa.</p></div>
+    </div>
+    <p class="nota rv">Fuente: <a href="https://www.ine.es/experimental/viv_turistica/experimental_viv_turistica.htm" rel="noopener">estadística experimental de viviendas turísticas del INE</a>, que cuenta los anuncios de las tres plataformas más usadas en España. Datos de mayo de 2026, comparados con mayo y noviembre de 2025.</p>
+  </div>
+</section>
+
+<section class="sec" style="background:var(--paper)">
+  <div class="wrap">
+    <div class="eyebrow rv">El año en Comillas</div>
+    <h2 class="rv rv-d1">Cada época pide su precio y su estancia mínima</h2>
+    <table class="tabla rv">
+      <thead><tr><th scope="col">Época</th><th scope="col">Quién viene</th><th scope="col">Qué hacemos con el calendario</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Julio y agosto</th><td>Familias y grupos que vienen por semanas.</td><td>Estancia mínima larga y precio alto. Vigilamos los huecos sueltos entre dos reservas para no dejarlos vacíos.</td></tr>
+        <tr><th scope="row">Semana Santa y puentes</th><td>Escapadas de tres o cuatro noches.</td><td>Cada puente lleva su propio precio y se abre con meses de margen.</td></tr>
+        <tr><th scope="row">Mayo, junio y septiembre</th><td>Quien puede evitar agosto y busca playa y pueblo con calma.</td><td>Bajamos la estancia mínima y ajustamos el precio cada semana.</td></tr>
+        <tr><th scope="row">De octubre a marzo</th><td>Fines de semana de pueblo, arquitectura y costa.</td><td>Abrimos dos o tres noches. <a href="https://www.elcaprichodegaudi.com/" rel="noopener">El Capricho de Gaudí</a> programa visitas y conciertos también en diciembre, y el anuncio tiene que contarlo.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="eyebrow rv">Un ejemplo</div>
+    <h2 class="rv rv-d1">Bajar 20 € la noche y ganar más al año</h2>
+    <p class="lead rv rv-d2">Una casa llena 100 noches al año a 150 €. Si baja a 130 € de media y llega a 150 noches, ingresa unos 3.825 € más, ya descontada la plataforma. Nuestra parte son unos 2.005 € y <strong>te quedan unos 1.820 € nuevos</strong>.</p>
+    <p class="lead rv rv-d2">Es un ejemplo, no una promesa. Descuenta un 15 % de comisión de la plataforma y nuestra parte con IVA en la gestión online, y no incluye limpieza ni impuestos. <a href="/calcula-tu-alojamiento.html">Haz la cuenta con tu casa</a>.</p>
+  </div>
+</section>
+
+<section class="sec" style="background:var(--paper)">
+  <div class="wrap">
+    <div class="eyebrow rv">Antes de alquilar</div>
+    <h2 class="rv rv-d1">En Comillas importa en qué planta está tu piso</h2>
+    <p class="lead rv rv-d2">El Plan General de Comillas trata la vivienda turística como un uso de hostelería. Cuando no ocupa el edificio entero, no puede estar por encima de plantas con viviendas ni ocupar más de dos plantas completas.</p>
+    <p class="lead rv rv-d2">Se está aplicando. En julio de 2025 se confirmó la negativa a dar el número de registro a una finca de Comillas, por no cumplir esas normas y no acreditar la declaración responsable. Está publicado en el <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-21170" rel="noopener">BOE del 21 de octubre de 2025</a>.</p>
+    <p class="lead rv rv-d2">Si tu piso tiene vecinos debajo, pregunta en el ayuntamiento antes de gastar en reformas. El resto de pasos está en la <a href="/licencia-turistica-cantabria.html">guía de la licencia turística en Cantabria</a>.</p>
+    <p class="nota rv">No somos gestoría y las normas pueden cambiar. Quien confirma tu caso es el ayuntamiento.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
     <div class="eyebrow rv">Todo incluido</div>
     <h2 class="rv rv-d1">Qué gestionamos por ti</h2>
     <ul class="svc-list rv rv-d2">
@@ -452,6 +528,14 @@ footer{color:#D6CCB2}
       <div class="faq-item">
         <button class="faq-q">¿Quién recibe a los huéspedes?</button>
         <div class="faq-a"><p>Nosotros. En la modalidad integral hacemos check-in presencial: recibimos a la familia en la casa el día de llegada, les enseñamos la vivienda y les contamos los mejores rincones de la zona.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">¿Puedo alquilar un piso en Comillas como vivienda turística?</button>
+        <div class="faq-a"><p>Depende del edificio. El Plan General no permite este uso por encima de plantas con viviendas cuando no ocupa todo el edificio. Antes de nada, pide al ayuntamiento el informe de compatibilidad urbanística.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">¿Cuánto cuesta la gestión de una vivienda turística en Comillas?</button>
+        <div class="faq-a"><p>Un 10 % en gestión online o un 20 % en gestión integral, más IVA, sobre lo que queda después de descontar la comisión de la plataforma. No hay cuota de alta ni permanencia, y no cobramos por noches vacías.</p></div>
       </div>
     </div>
   </div>
