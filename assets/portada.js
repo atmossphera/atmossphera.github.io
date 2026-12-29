@@ -27,11 +27,7 @@
     });
   })();
 
-  /* ---------- contacto, instagram ---------- */
-  $('wa').addEventListener('submit', function (e) {
-    e.preventDefault(); var p = $('wa-p').value, t = 'Hola, escribo desde la web. Tengo: ' + $('wa-t').value + '. Está en ' + $('wa-m').value.trim() + (p ? ', para ' + p + (p === '1' ? ' persona' : ' personas') : '') + '. Me gustaría saber qué haríais.';
-    window.open('https://wa.me/34674671643?text=' + encodeURIComponent(t), '_blank', 'noopener');
-  });
+  /* ---------- instagram ---------- */
   (function () {
     var g = $('igGrid'), esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
     var io = new IntersectionObserver(function (v) { if (!v[v.length - 1].isIntersecting) return; io.disconnect();
@@ -58,7 +54,7 @@
   function donde() {
     var H = innerHeight, h = hero.getBoundingClientRect(), u = bloque.getBoundingClientRect(), d = enCasa.getBoundingClientRect();
     if (h.height <= H + 1 && h.bottom > H * 0.98) return 'hero';
-    if (bloque.classList.contains('quieto') && u.top <= 2 && u.bottom >= H - 2) return bloque.querySelector('.ta-calc').getBoundingClientRect().bottom < H - 62 ? 'pueblo' : '';
+    if (bloque.classList.contains('quieto') && u.top <= H * 0.12 && u.bottom >= H * 0.88) return bloque.querySelector('.ta-calc').getBoundingClientRect().bottom < H - 62 ? 'pueblo' : '';
     if (raiz.classList.contains('lista') && d.top <= 2 && d.bottom >= H * 1.4) return 'casa';
     return '';
   }
@@ -79,7 +75,7 @@
   /* ---------- movimiento ---------- */
   gsap.registerPlugin(ScrollTrigger); ScrollTrigger.config({ ignoreMobileResize: true });
   // un giro fuerte de rueda no se salta los bloques: cada zona tiene su velocidad máxima, bajando y subiendo
-  var LENTAS = [['hero', 0.3], ['tu-alojamiento', 0.09], ['dia', 0.27]].map(function (z) { return [$(z[0]), z[1]]; });
+  var LENTAS = [['hero', 0.3], ['tu-alojamiento', 0.16], ['dia', 0.27]].map(function (z) { return [$(z[0]), z[1]]; });
   function frena(d) {
     var tope = 0.45, falta = lenis.targetScroll - lenis.animatedScroll;
     LENTAS.forEach(function (z) { var r = z[0].getBoundingClientRect(); if (r.top < innerHeight * 0.3 && r.bottom > innerHeight * 0.7) tope = z[1]; });
@@ -131,7 +127,7 @@
   para(); addEventListener('resize', function () { if (movil && innerWidth === ancho) return; ancho = innerWidth; para(); ScrollTrigger.refresh(); });
   // mientras está parado, cada tipo se resalta por turno
   var tipos = $$('.pueblo article');
-  ScrollTrigger.create({ trigger: pue, start: 'top top', end: 'bottom bottom', onUpdate: function (t) { var k = pue.classList.contains('quieto') && t.progress > 0.06 && t.progress < 0.96 ? Math.min(4, Math.floor((t.progress - 0.06) / 0.18)) : -1; tipos.forEach(function (e, i) { e.classList.toggle('on', i === k); }); } });
+  ScrollTrigger.create({ trigger: pue, start: 'top 45%', end: 'bottom 55%', onUpdate: function (t) { var k = pue.classList.contains('quieto') && t.progress > 0.06 && t.progress < 0.96 ? Math.min(4, Math.floor((t.progress - 0.06) / 0.18)) : -1; tipos.forEach(function (e, i) { e.classList.toggle('on', i === k); }); } });
   if (innerWidth > 760) gsap.timeline({ scrollTrigger: { trigger: pue, start: 'top 62%', end: 'top top', scrub: true } }).from('.monte', { scaleY: 0, transformOrigin: '50% 100%', duration: 1, ease: 'power2.out' }, 0).from('.pueblo article>svg', { scaleY: 0, duration: 0.7, ease: 'back.out(1.5)', stagger: 0.2 }, 0.1);
 
   // las reseñas entran una a una, como en una conversación
@@ -180,13 +176,17 @@
   // al llegar con el teclado a un enlace de la conversación, la casa va a ese momento
   hilo.addEventListener('focusin', function (e) { var m = e.target.closest('[data-p]'); if (!m || !e.target.matches(':focus-visible')) return; var r = dia.getBoundingClientRect(); scrollTo(0, r.top + scrollY + (r.height - innerHeight) * (pasa(+m.dataset.p, 0, 1) + 0.15) / TOTAL); });
   new IntersectionObserver(function (v) { visible = v[v.length - 1].isIntersecting; }, { rootMargin: '10%' }).observe(dia);
-  var carga = new IntersectionObserver(function (v) {
-    if (!v[v.length - 1].isIntersecting) return; carga.disconnect();
+  var pedida = false;
+  function carga() {
+    if (pedida) return; pedida = true; removeEventListener('scroll', carga);
     import('/assets/casa/casa.js?v=4').then(function (m) { return m.montar(lienzo, { movil: movil }); }).then(function (c) { casa = c; return casa.lista(); }).then(function () { return document.fonts.ready; }).then(function () { mide(); progreso(); p = meta; pinta(0.016); raiz.classList.add('lista'); cabecera();
       asienta = function () { progreso(); p = meta; y = null; pinta(0.016); };
       var antes = 0; gsap.ticker.add(function (t) { var dt = Math.min(0.05, t - antes); antes = t; if (visible && !document.hidden) pinta(dt); });
       addEventListener('resize', function () { casa.medir(); mide(); });
     }).catch(function () { raiz.classList.remove('tresd'); ScrollTrigger.refresh(); });
-  }, { rootMargin: '1400px' }); carga.observe(dia);
+  }
+  // en ordenador, en cuanto la página está lista; en móvil, al primer movimiento, para no gastar datos si no se baja
+  addEventListener('scroll', carga, { passive: true });
+  if (!movil) { var luego = function () { setTimeout(carga, 900); }; if (document.readyState === 'complete') luego(); else addEventListener('load', luego); }
   addEventListener('load', function () { ScrollTrigger.refresh(); });
 })();
