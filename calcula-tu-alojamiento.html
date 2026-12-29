@@ -433,11 +433,11 @@ footer{color:#D6CCB2}
       <fieldset data-s="1">
         <h2 tabindex="-1">¿Qué tipo de alojamiento tienes?</h2>
         <div class="cx-types">
-          <button type="button" class="cx-t" data-t="casa"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 23 24 8l18 15M11 20v20h26V20M20 40V28h8v12"/></svg><strong>Casa o piso vacacional</strong><span>Una vivienda que se alquila entera</span></button>
+          <button type="button" class="cx-t" data-t="casa"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 23 24 8l18 15M11 20v20h26V20M20 40V28h8v12"/></svg><strong>Vivienda turística</strong><span>Una vivienda que se alquila entera</span></button>
           <button type="button" class="cx-t" data-t="rural"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 24 17 13l13 11M8 21v19h18V21M14 40V30h6v10M38 40V28M38 28c-6 0-7-5-5-8 0-5 3-8 5-8s5 3 5 8c2 3 1 8-5 8z"/></svg><strong>Casa rural</strong><span>Entera o por habitaciones</span></button>
           <button type="button" class="cx-t" data-t="aptos"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 41V8h20v33M29 19h10v22M5 41h38M15 15h2M22 15h2M15 22h2M22 22h2M15 29h2M22 29h2M17 41v-6h5v6"/></svg><strong>Apartamentos turísticos</strong><span>Varias unidades</span></button>
           <button type="button" class="cx-t" data-t="hotel"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 38V14M6 32h36v6M42 32v-5a5 5 0 0 0-5-5H20v10M13 27a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/></svg><strong>Hotel o posada</strong><span>Se vende por habitaciones</span></button>
-          <button type="button" class="cx-t" data-t="otro"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 40 24 9l19 31zM24 24l-8 16h16zM24 9l3-4M24 9l-3-4"/></svg><strong>Albergue o camping</strong><span>Plazas, parcelas o cabañas</span></button>
+          <button type="button" class="cx-t" data-t="otro"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 40 24 9l19 31zM24 24l-8 16h16zM24 9l3-4M24 9l-3-4"/></svg><strong>Albergue y camping</strong><span>Plazas, parcelas o cabañas</span></button>
         </div>
       </fieldset>
 
@@ -478,7 +478,7 @@ var $=function(i){return document.getElementById(i)},R=$('cx'),T=null,step=1;
 /* Ocupación media por zona: los mismos datos propios publicados en /mercado.html */
 var Z={'Comillas':37,'San Vicente de la Barquera':46,'Santillana del Mar':57,'Udías':45,'Cabezón de la Sal':68,'Cóbreces':45,'Ruiloba':43,'Oreña':51,'Torrelavega':44,'Suances':0,'Santander':0,'Otra zona de Cantabria':0};
 Object.keys(Z).forEach(function(k){$('xz').add(new Option(k,k))});
-var N={casa:'Casa o piso vacacional',rural:'Casa rural',aptos:'Apartamentos turísticos',hotel:'Hotel o posada',otro:'Albergue o camping'};
+var N={casa:'Vivienda turística',rural:'Casa rural',aptos:'Apartamentos turísticos',hotel:'Hotel o posada',otro:'Albergue y camping'};
 function eu(n){return Math.round(n).toLocaleString('es-ES',{useGrouping:'always'})+' €'}
 function num(i){var e=$(i),v=Math.round(+e.value||0);v=Math.min(+e.max,Math.max(+e.min,v));e.value=v;return v}
 function entera(){return T==='casa'||(T==='rural'&&$('xm').value==='entera')}
@@ -567,7 +567,7 @@ var q=new URLSearchParams(location.search).get('tipo'),qb=q&&N.hasOwnProperty(q)
     <div class="eyebrow rv">Qué hacemos</div>
     <h2 class="rv rv-d1">Cada alojamiento empieza por un sitio distinto</h2>
     <div class="cards">
-      <div class="card rv"><h3>Casa o piso vacacional</h3><p>Casi siempre por el anuncio y el precio. Después, los mensajes, la llegada y las reseñas. <a href="/gestion-alquiler-vacacional-cantabria.html">Gestión de alquiler vacacional</a>.</p></div>
+      <div class="card rv"><h3>Vivienda turística</h3><p>Casi siempre por el anuncio y el precio. Después, los mensajes, la llegada y las reseñas. <a href="/gestion-alquiler-vacacional-cantabria.html">Gestión de alquiler vacacional</a>.</p></div>
       <div class="card rv rv-d1"><h3>Casa rural</h3><p>Por los puentes y los días de diario, y por decidir si conviene venderla entera o por habitaciones. <a href="/gestion-casas-rurales-cantabria.html">Gestión de casas rurales</a>.</p></div>
       <div class="card rv rv-d2"><h3>Hotel, posada o apartamentos</h3><p>Por juntar las reservas en un solo calendario. Luego, precio dinámico, más canales y reserva directa. <a href="/digitalizar-hotel-pequeno.html">Digitalizar un hotel pequeño</a>.</p></div>
     </div>
