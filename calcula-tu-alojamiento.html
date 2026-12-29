@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<script src="/assets/cookies.js"></script>
+<script src="/assets/cookies.js?v=3"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Calcula tu alojamiento turístico y mira qué haríamos en él</title>
@@ -22,9 +22,7 @@
 <meta name="twitter:title" content="Calcula tu alojamiento turístico y mira qué haríamos en él">
 <meta name="twitter:description" content="Elige tu alojamiento en Cantabria, sus habitaciones y tu precio. Verás lo que genera, cuánto más podrías ganar y qué haríamos, paso a paso.">
 <meta name="twitter:image" content="https://atmosspherastudio.com/og-image.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Big+Shoulders+Display:wght@800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="/assets/letra/playfair.woff2" crossorigin>
 <style>
 :root{--fog:#E7ECE3;--paper:#F3F6EF;--card:#FBFCF9;--pine:#1E3A2C;--moss:#3E6B4E;--sage:#8CA187;
 --ink:#20302A;--muted:#5B6B60;--line:#CFD8CB;--amber:#E0A64B;--maxw:1120px;
@@ -168,6 +166,14 @@ footer{background:var(--pine);color:#9DB39A;padding:32px 0;font-size:.85rem}
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "No. El resultado sale en la misma página y no guardamos lo que escribes. Solo nos llega si decides enviarlo por WhatsApp o por correo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Las cifras llevan IVA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Escribe el precio sin IVA y el resultado sale también sin él. Desde el 1 de diciembre de 2026 las estancias de hasta 30 noches llevan un 10 %, que cobras al huésped e ingresas en Hacienda. Lo explicamos en la guía del IVA del alquiler turístico."
           }
         }
       ]
@@ -346,16 +352,20 @@ a.guide:hover{transform:translateY(-5px);box-shadow:0 12px 28px rgba(31,51,38,.1
 .band h2,.band h3{color:#F2EBD8}.band .big{color:var(--amber)}
 footer{color:#D6CCB2}
 </style>
-<link rel="stylesheet" href="/assets/site.css?v=3">
+<link rel="stylesheet" href="/assets/site.css?v=4">
+<link rel="stylesheet" href="/assets/interior.css?v=1">
 </head>
 <body>
 
-<header class="sh">
-  <div class="sh-in">
-    <a class="sh-brand" href="/" aria-label="Atmossphera Studio, inicio"><img src="/logo-icon-green.png" alt="" width="46" height="21">Atmossphera Studio</a>
-    <a class="sh-cta" href="/#contacto">Contáctanos</a>
+<a class="salta" href="#contenido">Ir al contenido</a>
+<header class="top">
+  <div class="wrap">
+    <a href="/" class="brand" aria-label="Atmossphera Studio, inicio"><img src="/logo-icon-green.png" alt="" width="46" height="21">Atmossphera Studio</a>
+    <nav class="top-tipos" aria-label="Páginas"><a href="/#dia">Cómo trabajamos</a><a href="/tarifas.html">Tarifas</a><a href="/zonas.html">Zonas</a><a href="/guias.html">Guías</a></nav>
+    <nav class="top-mas" aria-label="Atmossphera Studio"><a href="/sobre-nosotros.html">Sobre nosotros</a><a class="top-cta" href="/#contacto">Contáctanos</a></nav>
   </div>
 </header>
+<span id="contenido" tabindex="-1"></span>
 
 <section class="hero" style="padding-bottom:44px">
   <div class="wrap">
@@ -455,7 +465,7 @@ footer{color:#D6CCB2}
       <fieldset data-s="3" hidden>
         <h2 tabindex="-1">¿Cómo te va ahora?</h2>
         <div class="cx-f">
-          <div><label for="xp" id="xpl">Precio medio por noche (€)</label><input id="xp" type="number" inputmode="numeric" min="10" max="5000" value="120"><small>Una cifra aproximada vale.</small></div>
+          <div><label for="xp" id="xpl">Precio medio por noche (€)</label><input id="xp" type="number" inputmode="numeric" min="10" max="5000" value="120"><small>Sin IVA. Si cobras 132 € con el IVA dentro, pon 120. Una cifra aproximada vale.</small></div>
           <div><label for="xc" id="xcl">Noches ocupadas al mes: <span id="xcv">12 de 30</span></label><input id="xc" type="range" min="0" max="30" value="12"><small>Media de los meses que abres.</small></div>
           <div><label for="xh">¿Cómo pones los precios?</label><select id="xh"><option>El mismo casi todo el año</option><option>Dos o tres precios por temporada</option><option>Los cambio a mano a menudo</option><option>Uso una herramienta de precios</option><option>Todavía no alquilo</option></select></div>
           <div><label for="xr">¿Cómo llevas las reservas?</label><select id="xr"><option>En papel o de cabeza</option><option>En una hoja de cálculo o un calendario del móvil</option><option>Con un programa de reservas</option></select></div>
@@ -526,10 +536,10 @@ function cuenta(){
     $('gm').textContent=G===10?'Llevamos el anuncio, los precios, las reservas, los mensajes y las reseñas.':'Todo lo de la online y, además, recibimos nosotros al huésped en la casa, le damos las llaves, pagamos la limpieza y cuidamos el jardín.';
     $('gr').innerHTML=t(nuevo?'Ingresarías al año':'Ingresarías de más al año',eu(mas))+t('Nuestra parte, con IVA',eu(parte))+t(nuevo?'Te quedarían':q>=0?'Te quedarían de más':'Te quedaría de menos',eu(Math.abs(q)),1);
     var x=nuevo?'<p>Con '+p+' € por noche y la ocupación media '+(Z[z]?'de '+z:'de Cantabria')+' ('+o+' %). Es una referencia, no una previsión.</p>':q>0?'<p><strong>'+eu(q)+' nuevos al año</strong> para ti, con nuestra parte ya descontada.</p>':'<p>Con estos números no ganarías más dinero. '+(G===20?'Ganarías tiempo y te ahorrarías pagar la limpieza, que no hemos restado aquí.':'Te lo diríamos en el diagnóstico antes de empezar.')+'</p>';
-    $('gx').innerHTML=x+'<p class="cx-nt">Nuestra parte es el '+G+' % más IVA (21 %) de todo lo que ingresa la casa, después de la comisión de la plataforma (aquí, un 15 % de ejemplo). Sin contar los impuestos que pagues tú. Si no hay reservas, no cobramos. <a href="/tarifas.html">Ver tarifas</a>.</p>';
+    $('gx').innerHTML=x+'<p class="cx-nt">Nuestra parte es el '+G+' % más IVA (21 %) de todo lo que ingresa la casa, después de la comisión de la plataforma (aquí, un 15 % de ejemplo). Las cifras van sin el IVA que paga el huésped y sin contar los impuestos que pagues tú. Si no hay reservas, no cobramos. <a href="/tarifas.html">Ver tarifas</a>.</p>';
   }else{
     $('gr').innerHTML=t(nuevo?'Ingresarías al año':'Ingresarías de más al año',eu(mas),1);
-    $('gx').innerHTML='<p>Ya descontada la comisión de las plataformas (aquí, un 15 % de ejemplo) y sin contar los impuestos que pagues tú. '+(nuevo?'Usamos la ocupación media '+(Z[z]?'de '+z:'de Cantabria')+' ('+o+' %), que es de viviendas turísticas: tómalo solo como referencia. ':'')+'Nuestra parte es un presupuesto cerrado, más IVA, que te damos antes de empezar, junto con esta misma cuenta hecha con tus datos.</p>';
+    $('gx').innerHTML='<p>Ya descontada la comisión de las plataformas (aquí, un 15 % de ejemplo), sin el IVA que paga el huésped y sin contar los impuestos que pagues tú. '+(nuevo?'Usamos la ocupación media '+(Z[z]?'de '+z:'de Cantabria')+' ('+o+' %), que es de viviendas turísticas: tómalo solo como referencia. ':'')+'Nuestra parte es un presupuesto cerrado, más IVA, que te damos antes de empezar, junto con esta misma cuenta hecha con tus datos.</p>';
   }
 }
 function result(){
@@ -591,6 +601,10 @@ var q=new URLSearchParams(location.search).get('tipo'),qb=q&&N.hasOwnProperty(q)
         <button class="faq-q">¿Tengo que dejar mis datos para ver el resultado?</button>
         <div class="faq-a"><p>No. El resultado sale en la misma página y no guardamos lo que escribes. Solo nos llega si decides enviarlo por WhatsApp o por correo.</p></div>
       </div>
+      <div class="faq-item">
+        <button class="faq-q">¿Las cifras llevan IVA?</button>
+        <div class="faq-a"><p>No. Escribe el precio sin IVA y el resultado sale también sin él. Desde el 1 de diciembre de 2026 las estancias de hasta 30 noches llevan un 10 %, que cobras al huésped e ingresas en Hacienda. Lo explicamos en la guía del <a href="/iva-alquiler-turistico-cantabria.html">IVA del alquiler turístico</a>.</p></div>
+      </div>
     </div>
   </div>
 </section>
@@ -601,9 +615,10 @@ var q=new URLSearchParams(location.search).get('tipo'),qb=q&&N.hasOwnProperty(q)
       <a href="/gestion-alquiler-vacacional-cantabria.html">Gestión en Cantabria</a>
       <a href="/zonas.html">Zonas</a>
       <a href="/tarifas.html">Tarifas</a>
+      <a href="/sobre-nosotros.html">Sobre nosotros</a>
       <a href="/taller.html">Taller</a>
       <a href="/guias.html">Guías</a>
-      <a href="/mercado.html">Mercado</a>
+      <a href="/mercado.html">Mercado</a><a href="/preguntas-frecuentes.html">Preguntas</a>
     </nav>
     <div class="sf-row">
       <div class="sf-left"><img class="sf-logo" src="/logo-icon-green.png" alt="Atmossphera Studio" width="40" height="19"><span class="sf-copy">© 2026 Atmossphera Studio. Gestión de alojamientos vacacionales en Cantabria, desde Udías.</span></div>

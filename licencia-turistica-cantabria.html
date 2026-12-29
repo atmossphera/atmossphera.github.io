@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<script src="/assets/cookies.js"></script>
+<script src="/assets/cookies.js?v=3"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Licencia turística en Cantabria: requisitos y cómo registrarla</title>
@@ -22,9 +22,7 @@
 <meta name="twitter:title" content="Licencia turística en Cantabria: requisitos y registro de VUT | Atmossphera Studio">
 <meta name="twitter:description" content="Qué necesitas para registrar una vivienda de uso turístico en Cantabria según el Decreto 50/2025: informe de compatibilidad urbanística, declaración responsable y requisitos de la vivienda.">
 <meta name="twitter:image" content="https://atmosspherastudio.com/og-image.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Big+Shoulders+Display:wght@800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="/assets/letra/playfair.woff2" crossorigin>
 <style>
 :root{--fog:#E7ECE3;--paper:#F3F6EF;--card:#FBFCF9;--pine:#1E3A2C;--moss:#3E6B4E;--sage:#8CA187;
 --ink:#20302A;--muted:#5B6B60;--line:#CFD8CB;--amber:#E0A64B;--maxw:1120px;
@@ -390,16 +388,20 @@ a.guide:hover{transform:translateY(-5px);box-shadow:0 12px 28px rgba(31,51,38,.1
 .band h2,.band h3{color:#F2EBD8}.band .big{color:var(--amber)}
 footer{color:#D6CCB2}
 </style>
-<link rel="stylesheet" href="/assets/site.css?v=3">
+<link rel="stylesheet" href="/assets/site.css?v=4">
+<link rel="stylesheet" href="/assets/interior.css?v=1">
 </head>
 <body>
 
-<header class="sh">
-  <div class="sh-in">
-    <a class="sh-brand" href="/" aria-label="Atmossphera Studio, inicio"><img src="/logo-icon-green.png" alt="" width="46" height="21">Atmossphera Studio</a>
-    <a class="sh-cta" href="/#contacto">Contáctanos</a>
+<a class="salta" href="#contenido">Ir al contenido</a>
+<header class="top">
+  <div class="wrap">
+    <a href="/" class="brand" aria-label="Atmossphera Studio, inicio"><img src="/logo-icon-green.png" alt="" width="46" height="21">Atmossphera Studio</a>
+    <nav class="top-tipos" aria-label="Páginas"><a href="/#dia">Cómo trabajamos</a><a href="/tarifas.html">Tarifas</a><a href="/zonas.html">Zonas</a><a href="/guias.html">Guías</a></nav>
+    <nav class="top-mas" aria-label="Atmossphera Studio"><a href="/sobre-nosotros.html">Sobre nosotros</a><a class="top-cta" href="/#contacto">Contáctanos</a></nav>
   </div>
 </header>
+<span id="contenido" tabindex="-1"></span>
 
 <section class="hero">
   <div class="wrap">
@@ -591,9 +593,10 @@ footer{color:#D6CCB2}
       <a href="/gestion-alquiler-vacacional-cantabria.html">Gestión en Cantabria</a>
       <a href="/zonas.html">Zonas</a>
       <a href="/tarifas.html">Tarifas</a>
+      <a href="/sobre-nosotros.html">Sobre nosotros</a>
       <a href="/taller.html">Taller</a>
       <a href="/guias.html">Guías</a>
-      <a href="/mercado.html">Mercado</a>
+      <a href="/mercado.html">Mercado</a><a href="/preguntas-frecuentes.html">Preguntas</a>
     </nav>
     <div class="sf-row">
       <div class="sf-left"><img class="sf-logo" src="/logo-icon-green.png" alt="Atmossphera Studio" width="40" height="19"><span class="sf-copy">© 2026 Atmossphera Studio. Gestión de alojamientos vacacionales en Cantabria, desde Udías.</span></div>
