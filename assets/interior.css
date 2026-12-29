@@ -51,6 +51,8 @@ header.top .brand img{height:20px;width:auto}
 .top-tipos a:hover,.top-mas a:hover,.top-tipos a[aria-current],.top-mas a[aria-current]{background-size:100% 1px}
 .salta{position:fixed;left:16px;top:-80px;z-index:99;background:var(--card);color:var(--clay);padding:12px 18px;border-radius:6px}.salta:focus{top:16px}
 :focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+/* contáctanos, en botón: claro sobre foto o verde, verde sobre fondo claro */
+.top-mas{align-items:center}.top-mas a.top-cta{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:5px;font-weight:600;background:var(--pine);color:var(--card);transition:background .25s,color .25s}.top-mas a.top-cta:hover{background:var(--clay);color:var(--card)}header.top.sobre:not(.fijo) .top-mas a.top-cta{background:var(--card);color:var(--pine)}header.top.sobre:not(.fijo) .top-mas a.top-cta:hover{background:#fff}
 @media(max-width:960px){.top-tipos{display:none}}
 @media(max-width:860px){header.top .wrap{min-height:64px}}
 
@@ -133,3 +135,4 @@ header.top.sobre.fijo{position:fixed;background:var(--fog);color:var(--pine);ani
 /* tablas */
 .fines{border-top:1px solid var(--pine)}.fines th{color:var(--muted)}.fines td{vertical-align:baseline;border-color:var(--line)}
 .fines td:last-child{font:400 clamp(21px,1.8vw,26px)/1.2 var(--serif);font-variant-numeric:lining-nums;color:var(--clay)}
+@media(max-width:560px){header.top .wrap{gap:12px;padding-inline:20px}header.top .brand{gap:8px;font-size:15.5px}.top-mas a.top-cta{height:36px;padding:0 13px;font-size:14px}}@media(max-width:345px){header.top .brand{gap:0;font-size:0}}
