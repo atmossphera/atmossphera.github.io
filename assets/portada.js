@@ -58,7 +58,7 @@
   function donde() {
     var H = innerHeight, h = hero.getBoundingClientRect(), u = bloque.getBoundingClientRect(), d = enCasa.getBoundingClientRect();
     if (h.height <= H + 1 && h.bottom > H * 0.98) return 'hero';
-    if (bloque.classList.contains('quieto') && u.top <= 2 && u.bottom >= H - 2) return bloque.querySelector('.pueblo').getBoundingClientRect().bottom < H - 62 ? 'pueblo' : '';
+    if (bloque.classList.contains('quieto') && u.top <= 2 && u.bottom >= H - 2) return bloque.querySelector('.ta-calc').getBoundingClientRect().bottom < H - 62 ? 'pueblo' : '';
     if (raiz.classList.contains('lista') && d.top <= 2 && d.bottom >= H * 1.4) return 'casa';
     return '';
   }
@@ -83,6 +83,9 @@
   function frena(d) {
     var tope = 0.45, falta = lenis.targetScroll - lenis.animatedScroll;
     LENTAS.forEach(function (z) { var r = z[0].getBoundingClientRect(); if (r.top < innerHeight * 0.3 && r.bottom > innerHeight * 0.7) tope = z[1]; });
+    // al subir por la casa ya se ha leído todo: se pasa mucho más deprisa, pero sin saltarse el pueblo que hay encima
+    var c = $('dia').getBoundingClientRect();
+    if (d.deltaY < 0 && raiz.classList.contains('tresd') && c.top < 0 && c.bottom > innerHeight * 0.7) { d.deltaY = Math.min(0, Math.max(d.deltaY * 2.6, -1.1 * innerHeight - falta, Math.min(-80, c.top + scrollY - lenis.targetScroll))); return; }
     tope = Math.max(80, tope * innerHeight); d.deltaY = d.deltaY > 0 ? Math.min(d.deltaY, Math.max(0, tope - falta)) : Math.max(d.deltaY, Math.min(0, -tope - falta));
   }
   var lenis = window.Lenis && !movil ? new Lenis({ lerp: 0.11, virtualScroll: frena }) : null;
@@ -124,7 +127,7 @@
 
   // el pueblo: las casas crecen al llegar y el bloque se para un momento, si cabe entero en la pantalla
   var pue = $('tu-alojamiento'), pw = pue.querySelector('.wrap'), ancho = innerWidth;
-  function para() { pue.classList.remove('quieto'); pue.classList.toggle('quieto', pw.offsetHeight + 84 <= innerHeight); }
+  function para() { pue.classList.remove('quieto'); pue.classList.toggle('quieto', pw.offsetHeight + (innerWidth > 760 ? 120 : 84) <= innerHeight); }
   para(); addEventListener('resize', function () { if (movil && innerWidth === ancho) return; ancho = innerWidth; para(); ScrollTrigger.refresh(); });
   // mientras está parado, cada tipo se resalta por turno
   var tipos = $$('.pueblo article');
@@ -158,13 +161,13 @@
   var visor = document.querySelector('.visor'), etiqueta = document.querySelector('.precio'), quien = document.querySelector('.quien'), hilo = document.querySelector('.hilo'), cierre = document.querySelector('.cierre');
   var piezas = $$('.hilo [data-p]').map(function (e) { return { e: e, p: +e.dataset.p, ve: false }; }), nota = document.querySelector('.ej');
   var entre = function (a, b) { return p > a && p < b; }, pon = function (e, x, z) { e.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(z) + 'px) translate(-50%,-100%)'; };
-  var altoCaja = 0, altoPrecio = 0, cieloAntes = '';
+  var altoCaja = 0, altoPrecio = 0, cieloAntes = '', bruma = document.createElement('i'); bruma.className = 'bruma'; bruma.setAttribute('aria-hidden', 'true'); cierre.parentNode.prepend(bruma);
   function mide() { piezas.forEach(function (q) { q.fin = q.e.offsetTop + q.e.offsetHeight; }); altoCaja = hilo.parentNode.clientHeight; altoPrecio = etiqueta.offsetHeight; }
   function progreso() { var r = dia.getBoundingClientRect(); meta = pasa(-r.top / (r.height - innerHeight) * TOTAL, 1, 0); return r; }
   function pinta(dt) {
     var r = progreso(); p += (meta - p) * Math.min(1, dt * 9); if (Math.abs(meta - p) < 0.0005) p = meta;
     var i = 0; while (i < FONDO.length - 2 && p > FONDO[i + 1][0]) i++; var a = FONDO[i], b = FONDO[i + 1], t = Math.max(0, Math.min(1, (p - a[0]) / (b[0] - a[0]))), c = a[1].map(function (v, k) { return Math.round(v + (b[1][k] - v) * t); });
-    if (c.join() !== cieloAntes) { cieloAntes = c.join(); dia.style.setProperty('--cielo', 'rgb(' + c + ')'); } dia.classList.toggle('de-noche', c[0] < 120); var dentro = r.top <= 38 && r.bottom >= 38; var n = dentro && c[0] < 120; if (n !== noche) { noche = n; cabecera(); }
+    if (c.join() !== cieloAntes) { cieloAntes = c.join(); dia.style.backgroundColor = 'rgb(' + c + ')'; bruma.style.setProperty('--cielo', 'rgb(' + c + ')'); } dia.classList.toggle('de-noche', c[0] < 120); var dentro = r.top <= 38 && r.bottom >= 38; var n = dentro && c[0] < 120; if (n !== noche) { noche = n; cabecera(); }
     casa.ver(p, dt);
     // la conversación sube sola para que el último mensaje quede siempre a la misma altura
     var ult = null; piezas.forEach(function (q) { var ve = p >= q.p; if (ve !== q.ve) { q.ve = ve; q.e.classList.toggle('ve', ve); if (nota && q.p === 6.5) nota.classList.toggle('ve', ve); } if (ve) ult = q; });
@@ -179,7 +182,7 @@
   new IntersectionObserver(function (v) { visible = v[v.length - 1].isIntersecting; }, { rootMargin: '10%' }).observe(dia);
   var carga = new IntersectionObserver(function (v) {
     if (!v[v.length - 1].isIntersecting) return; carga.disconnect();
-    import('/assets/casa/casa.js?v=3').then(function (m) { return m.montar(lienzo, { movil: movil }); }).then(function (c) { casa = c; return casa.lista(); }).then(function () { return document.fonts.ready; }).then(function () { mide(); progreso(); p = meta; pinta(0.016); raiz.classList.add('lista'); cabecera();
+    import('/assets/casa/casa.js?v=4').then(function (m) { return m.montar(lienzo, { movil: movil }); }).then(function (c) { casa = c; return casa.lista(); }).then(function () { return document.fonts.ready; }).then(function () { mide(); progreso(); p = meta; pinta(0.016); raiz.classList.add('lista'); cabecera();
       asienta = function () { progreso(); p = meta; y = null; pinta(0.016); };
       var antes = 0; gsap.ticker.add(function (t) { var dt = Math.min(0.05, t - antes); antes = t; if (visible && !document.hidden) pinta(dt); });
       addEventListener('resize', function () { casa.medir(); mide(); });

@@ -75,11 +75,11 @@ header.light{color:var(--pine)}header.solid{background:var(--pine)}header.solid.
 html:not(.tresd) :is(#casa3d,.visor,.precio,.quien){display:none}
 html:not(.tresd) .hilo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:64px 40px;max-width:1472px;margin:56px auto 80px;padding:0 clamp(20px,4vw,56px)}
 /* con 3D: la casa se queda fija y la conversación corre a su lado */
-.tresd .dia-esc{position:relative;--H:108svh;height:calc(var(--H)*var(--n,7.8) + 100svh);background:var(--cielo,var(--fog))}
+.tresd .dia-esc{position:relative;--H:108svh;height:calc(var(--H)*var(--n,7.8) + 100svh);background:var(--fog)}
 .tresd .dia-fijo{position:sticky;top:0;height:100svh;overflow:clip}
 #casa3d{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .9s}.lista #casa3d{opacity:1}
 /* velo del color del cielo para que el texto se lea siempre */
-.tresd .dia-fijo::before{content:"";position:absolute;z-index:1;inset:0 auto 0 0;width:min(880px,60vw);background:linear-gradient(90deg,var(--cielo,var(--fog)) 0 40%,transparent);opacity:.9;transition:opacity .7s}.tresd .dia-fijo.fin::before{opacity:0}.visor,.precio,.quien,.tresd .hilo-caja,.tresd .cierre{z-index:2}
+.bruma{display:none}.tresd .bruma{display:block;position:absolute;z-index:1;inset:0 auto 0 0;width:min(880px,60vw);background:linear-gradient(90deg,var(--cielo,var(--fog)) 0 40%,transparent);opacity:.9;transition:opacity .7s}.tresd .fin .bruma{opacity:0}.visor,.precio,.quien,.tresd .hilo-caja,.tresd .cierre{z-index:2}
 .tresd .hilo-caja{position:absolute;left:max(clamp(20px,4vw,56px),calc(50vw - 680px));top:0;bottom:0;width:min(450px,36vw);overflow:clip;-webkit-mask-image:linear-gradient(transparent 84px,#000 170px);mask-image:linear-gradient(transparent 84px,#000 170px)}
 .tresd .hilo{position:absolute;inset:0 0 auto;will-change:transform}.tresd .cap-p{display:none}.tresd .mom{padding-top:52px}
 .tresd :is(.mom-t,.msg,.ej){opacity:0;transition:opacity .4s,transform .5s var(--curva)}.tresd .msg{transform:translateY(18px) scale(.95);transform-origin:0 100%}.tresd .from-us{transform-origin:100% 100%}.tresd .mom .ve{opacity:1;transform:none}.tresd .msg.ve{opacity:1}
@@ -166,7 +166,7 @@ html:not(.tresd) .hilo{display:grid;grid-template-columns:repeat(auto-fit,minmax
   .hero-in{bottom:326px}#hero{min-height:660px}#hero h1{max-width:17em}
   .searchbar{bottom:56px}.sform{flex-wrap:wrap}.sform .sf{flex:1 1 40%;border:0;padding:7px 12px}.sform .sf:nth-child(3){flex-basis:100%}.sform .go{flex:1 1 100%;min-height:50px;margin-top:4px}
   .ta-link{display:block;text-align:center;padding:14px 0 6px;color:var(--card);font-weight:600;font-size:16px}.ta-link:hover{color:var(--card)}#results{bottom:312px}.res-row{flex-wrap:wrap}
-  .tresd .dia-fijo::before{inset:auto 0 0;width:auto;height:62svh;background:linear-gradient(0deg,var(--cielo,var(--fog)) 0 66%,transparent);opacity:.94}
+  .tresd .bruma{inset:auto 0 0;width:auto;height:62svh;background:linear-gradient(0deg,var(--cielo,var(--fog)) 0 66%,transparent);opacity:.94}
   .tresd .hilo-caja{left:16px;right:16px;width:auto;top:auto;height:50svh;-webkit-mask-image:linear-gradient(transparent,#000 56px);mask-image:linear-gradient(transparent,#000 56px)}
   .tresd .mom{padding-top:30px}.mom h3{font-size:27px}.mom-t{margin-bottom:14px}.mom-t p{font-size:16px;line-height:1.45;margin-top:6px}.msg{font-size:16px;padding:10px 15px 11px}
   .visor{left:50%;top:32%;width:84vw}.precio b{font-size:34px}
@@ -179,7 +179,7 @@ html:not(.tresd) .hilo{display:grid;grid-template-columns:repeat(auto-fit,minmax
 }
 /* tipos: el pueblo */
 #tu-alojamiento{padding:var(--aire) 0 0;scroll-margin-top:0}
-#tu-alojamiento h2{text-align:center;margin-bottom:clamp(40px,5vw,72px)}
+#tu-alojamiento h2{text-align:center;margin-bottom:clamp(18px,8svh - 25px,72px)}.ta-calc{margin-top:clamp(18px,6svh - 18px,48px);text-align:center}
 .pueblo{position:relative;display:grid;grid-template-columns:repeat(5,1fr)}
 .monte{position:absolute;left:0;right:0;top:0;width:100%;height:calc((100vw - 2*clamp(20px,4vw,56px))/5*.779);max-height:212px}
 .pueblo article{position:relative;text-align:center}.pueblo article>svg{display:block;width:100%;border-bottom:3px solid #8FA06C;transform-origin:50% 100%;overflow:visible}
@@ -192,8 +192,8 @@ html:not(.tresd) .hilo{display:grid;grid-template-columns:repeat(auto-fit,minmax
 .baja.ve{opacity:1;visibility:visible}.baja.clara{color:var(--card)}.baja:hover{background:rgba(127,127,110,.28)}
 .baja svg{width:17px;height:17px;animation:baja 2s ease-in-out infinite}@keyframes baja{0%,100%{transform:translateY(-3px)}50%{transform:translateY(3px)}}.rm .baja svg{animation:none}
 /* el pueblo se queda quieto mientras se mira */
-#tu-alojamiento.quieto{padding:0;height:calc(100svh + var(--pausa,95svh))}.quieto>.wrap{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:64px}
-@media(max-width:760px){#tu-alojamiento.quieto{--pausa:70svh}.quieto h2{margin-bottom:20px}}
+#tu-alojamiento.quieto{padding:0;height:calc(100svh + var(--pausa,95svh))}.quieto>.wrap{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;padding:72px 0 48px}
+@media(max-width:760px){#tu-alojamiento.quieto{--pausa:70svh}.quieto>.wrap{padding:64px 0 0}#tu-alojamiento h2{margin-bottom:20px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 /* cambio de bloque: se tapa un momento para no ver lo de en medio */
 .velo,.llega body::after{position:fixed;inset:0;z-index:55;background:var(--fog)}.llega body::after{content:""}
