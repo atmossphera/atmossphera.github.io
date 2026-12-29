@@ -103,83 +103,45 @@ footer{background:var(--pine);color:#9DB39A;padding:32px 0;font-size:.85rem}
 </style>
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@graph": [
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
     {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Atmossphera Studio",
-          "item": "https://atmosspherastudio.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Cuánto cobra una gestora",
-          "item": "https://atmosspherastudio.com/cuanto-cobra-gestion-piso-turistico.html"
-        }
-      ]
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Atmossphera Studio",
+     "item": "https://atmosspherastudio.com/"
     },
     {
-      "@type": "Article",
-      "headline": "¿Cuánto cobra una empresa por gestionar un piso turístico?",
-      "description": "Cuánto cobra una empresa por gestionar un piso turístico en Cantabria: comisiones publicadas, un ejemplo con números y lo que debes preguntar antes de firmar.",
-      "inLanguage": "es-ES",
-      "datePublished": "2026-12-28",
-      "dateModified": "2026-12-28",
-      "image": "https://atmosspherastudio.com/og-image.jpg",
-      "author": {
-        "@id": "https://atmosspherastudio.com/#business"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "@id": "https://atmosspherastudio.com/#business",
-        "name": "Atmossphera Studio"
-      },
-      "@id": "https://atmosspherastudio.com/cuanto-cobra-gestion-piso-turistico.html#article",
-      "url": "https://atmosspherastudio.com/cuanto-cobra-gestion-piso-turistico.html"
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://atmosspherastudio.com/cuanto-cobra-gestion-piso-turistico.html#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "¿Cuánto cobra una empresa por gestionar un piso turístico?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Lo habitual es un porcentaje de lo que ingresa la vivienda. En Cantabria hemos encontrado gestoras que publican un 18 % más IVA y un 20 %. Nosotros cobramos un 10 % en gestión online y un 20 % en gestión integral, más IVA, sin cuota de alta ni permanencia."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Sobre qué cantidad se calcula la comisión?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Depende de la empresa. Puede ser sobre lo que paga el huésped o sobre lo que queda después de la comisión de la plataforma. Nosotros usamos la segunda, que da una cifra más baja con el mismo porcentaje."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Se paga algo si no hay reservas?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Con nosotros no. No hay cuota fija ni pago por adelantado: si la vivienda no genera ingresos, no hay comisión. En otras empresas conviene preguntarlo."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Compensa pagar a una gestora?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Depende de cuánto tiempo tienes, de lo lejos que vives y de cómo esté puesto hoy el precio. En el diagnóstico gratuito comparamos tu anuncio con los de tu zona y, si no vemos margen, te lo decimos."
-          }
-        }
-      ]
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Cuánto cobra una gestora",
+     "item": "https://atmosspherastudio.com/cuanto-cobra-gestion-piso-turistico.html"
     }
-  ]
+   ]
+  },
+  {
+   "@type": "Article",
+   "headline": "¿Cuánto cobra una empresa por gestionar un piso turístico?",
+   "description": "Cuánto cobra una empresa por gestionar un piso turístico en Cantabria: comisiones publicadas, un ejemplo con números y lo que debes preguntar antes de firmar.",
+   "inLanguage": "es-ES",
+   "datePublished": "2026-12-28",
+   "dateModified": "2026-12-28",
+   "image": "https://atmosspherastudio.com/og-image.jpg",
+   "author": {
+    "@id": "https://atmosspherastudio.com/#business"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://atmosspherastudio.com/#business",
+    "name": "Atmossphera Studio"
+   },
+   "@id": "https://atmosspherastudio.com/cuanto-cobra-gestion-piso-turistico.html#article",
+   "url": "https://atmosspherastudio.com/cuanto-cobra-gestion-piso-turistico.html"
+  }
+ ]
 }
 </script>
 <style id="exlibris">
@@ -363,7 +325,7 @@ footer{color:#D6CCB2}
 .gn .y span{color:#D6CCB2}
 @media(max-width:760px){.gn{grid-template-columns:1fr;gap:10px}.gn div{padding:14px 16px}}
 </style>
-<link rel="stylesheet" href="/assets/interior.css?v=1">
+<link rel="stylesheet" href="/assets/interior.css?v=2">
 </head>
 <body>
 
@@ -394,10 +356,8 @@ footer{color:#D6CCB2}
 <section class="sec" id="lo-que-ganas">
   <div class="wrap">
     <h2>Lo que importa es lo que te queda a ti</h2>
-    <p class="lead">Una casa de 120 € que alquila 12 noches al mes. Si con nuestro trabajo pasa a 15 noches y a 132 € de media, en un año sería así con la gestión online:</p>
-    <div class="gn" style="max-width:860px;margin-top:32px"><div><span>Ingresarías de más</span><b>5.500 €</b></div><div><span>Nuestra parte, con IVA</span><b>2.450 €</b></div><div class="y"><span>Te quedarían de más</span><b>3.050 €</b></div></div>
-    <p class="meta" style="max-width:70ch">Es un ejemplo con cifras redondeadas, no una promesa. Nuestra parte es el 10 % más IVA (21 %) de todo lo que ingresa la casa, después de la comisión de la plataforma (15 % en el ejemplo). Los precios van sin el 10 % de IVA que paga el huésped y sin contar los impuestos que pagues tú. <a href="/iva-alquiler-turistico-cantabria.html">Cómo funciona ese IVA</a>.</p>
-    <p style="margin-top:22px"><a class="btn btn-primary" href="/calcula-tu-alojamiento.html?tipo=casa">Haz la cuenta con tu casa</a></p>
+    <p class="lead">Una casa de 120 € que pasa de 12 a 15 noches al mes y a 132 € de media ingresaría unos 5.500 € más al año. Con la gestión online, ya pagada nuestra parte, te quedarían unos 3.050 € más. Es un ejemplo, no una promesa.</p>
+    <p class="mas-p"><a href="/tarifas.html#lo-que-ganas">Ver la cuenta completa y qué incluye cada tarifa</a></p>
   </div>
 </section>
 
@@ -447,13 +407,8 @@ footer{color:#D6CCB2}
 
 <section class="sec" style="background:var(--paper)">
   <div class="wrap">
-    <div class="eyebrow rv">Qué eliges</div>
-    <h2 class="rv rv-d1">Gestión online o integral</h2>
-    <div class="cards">
-      <div class="card rv rv-d0"><h3>Gestión online, 10 % más IVA</h3><p>Anuncio, precio de cada noche, reservas, mensajes y reseñas. Encaja si vives cerca o ya tienes a alguien de confianza para las llaves y la limpieza.</p></div>
-      <div class="card rv rv-d1"><h3>Gestión integral, 20 % más IVA</h3><p>Todo lo anterior y, además, recibimos al huésped en la casa y le damos las llaves, la limpieza coordinada y pagada por nosotros, el jardín y la revisión de la casa en cada cambio de huéspedes.</p></div>
-      <div class="card rv rv-d2"><h3>Hacerlo tú</h3><p>Tiene sentido si tienes tiempo y estás cerca. Aun así, revisa el precio cada semana: es donde más dinero se suele escapar.</p></div>
-    </div>
+    <h2 class="rv">¿Compensa pagar a una gestora?</h2>
+    <p class="lead rv rv-d1">Depende de cuánto tiempo tienes, de lo lejos que vives y de cómo esté puesto hoy el precio. Llevarlo tú tiene sentido si estás cerca y puedes revisarlo cada semana. En el diagnóstico gratuito comparamos tu anuncio con los de tu zona y, si no vemos margen, te lo decimos.</p>
   </div>
 </section>
 
@@ -463,31 +418,6 @@ footer{color:#D6CCB2}
     <h2 class="rv">¿Cuánto te quedaría a ti?</h2>
     <p class="rv rv-d1">Te hacemos los números con tu vivienda: precio por temporada, noches que podrías llenar y lo que te quedaría después de comisiones. Gratis y sin compromiso.</p>
     <a class="btn rv rv-d2" href="/#contacto">Quiero mi diagnóstico gratuito</a>
-  </div>
-</section>
-
-<section class="sec">
-  <div class="wrap">
-    <div class="eyebrow rv">Dudas frecuentes</div>
-    <h2 class="rv rv-d1">Lo que nos preguntan los propietarios</h2>
-    <div class="faq-list rv rv-d2">
-      <div class="faq-item">
-        <button class="faq-q">¿Cuánto cobra una empresa por gestionar un piso turístico?</button>
-        <div class="faq-a"><p>Lo habitual es un porcentaje de lo que ingresa la vivienda. En Cantabria hemos encontrado gestoras que publican un 18 % más IVA y un 20 %. Nosotros cobramos un 10 % en gestión online y un 20 % en gestión integral, más IVA, sin cuota de alta ni permanencia.</p></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q">¿Sobre qué cantidad se calcula la comisión?</button>
-        <div class="faq-a"><p>Depende de la empresa. Puede ser sobre lo que paga el huésped o sobre lo que queda después de la comisión de la plataforma. Nosotros usamos la segunda, que da una cifra más baja con el mismo porcentaje.</p></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q">¿Se paga algo si no hay reservas?</button>
-        <div class="faq-a"><p>Con nosotros no. No hay cuota fija ni pago por adelantado: si la vivienda no genera ingresos, no hay comisión. En otras empresas conviene preguntarlo.</p></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q">¿Compensa pagar a una gestora?</button>
-        <div class="faq-a"><p>Depende de cuánto tiempo tienes, de lo lejos que vives y de cómo esté puesto hoy el precio. En el diagnóstico gratuito comparamos tu anuncio con los de tu zona y, si no vemos margen, te lo decimos.</p></div>
-      </div>
-    </div>
   </div>
 </section>
 

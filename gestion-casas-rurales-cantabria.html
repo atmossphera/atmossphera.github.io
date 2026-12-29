@@ -103,97 +103,73 @@ footer{background:var(--pine);color:#9DB39A;padding:32px 0;font-size:.85rem}
 </style>
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@graph": [
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
     {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Atmossphera Studio",
-          "item": "https://atmosspherastudio.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Gestión de casas rurales en Cantabria",
-          "item": "https://atmosspherastudio.com/gestion-casas-rurales-cantabria.html"
-        }
-      ]
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Atmossphera Studio",
+     "item": "https://atmosspherastudio.com/"
     },
     {
-      "@type": "Service",
-      "@id": "https://atmosspherastudio.com/gestion-casas-rurales-cantabria.html#service",
-      "serviceType": "Gestión de casas rurales en Cantabria",
-      "name": "Gestión de casas rurales en Cantabria",
-      "description": "Gestión de casas rurales en Cantabria: precio por noche, anuncios, reservas y atención al huésped. Casa completa o por habitaciones. Sin permanencia.",
-      "provider": {
-        "@type": "LocalBusiness",
-        "@id": "https://atmosspherastudio.com/#business",
-        "name": "Atmossphera Studio",
-        "telephone": "+34674671643",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Udías",
-          "addressRegion": "Cantabria",
-          "postalCode": "39507",
-          "addressCountry": "ES"
-        }
-      },
-      "areaServed": {
-        "@type": "AdministrativeArea",
-        "name": "Cantabria"
-      },
-      "url": "https://atmosspherastudio.com/gestion-casas-rurales-cantabria.html"
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://atmosspherastudio.com/gestion-casas-rurales-cantabria.html#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "¿Qué hace una empresa de gestión de casas rurales?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Se ocupa del anuncio, el precio de cada noche, las reservas y los mensajes con los huéspedes. En la gestión integral también de recibirlos, coordinar la limpieza y cuidar el jardín. Tú recibes un informe cada mes y decides lo importante."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Cuánto cuesta gestionar una casa rural?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Si se alquila entera, un 10 % en gestión online o un 20 % en gestión integral, más IVA, calculado sobre lo que genera la casa una vez descontada la comisión de la plataforma. Si se alquila por habitaciones, damos un presupuesto cerrado tras el diagnóstico gratuito."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿En qué zonas de Cantabria trabajáis?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "En toda Cantabria, con más presencia en la zona occidental: Udías, Cabezón de la Sal, Comillas, San Vicente de la Barquera, Santillana del Mar y Suances. Si tu casa está en otro valle, escríbenos y te decimos si podemos atenderla bien."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Puedo reservarme la casa para mi familia?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Sí. Bloqueas en el calendario las fechas que quieras y nosotros trabajamos con el resto."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Tengo que dejar los portales donde ya estoy?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. Revisamos cuáles te traen reservas y cuáles no, y proponemos cambios con esos datos delante."
-          }
-        }
-      ]
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Gestión de casas rurales en Cantabria",
+     "item": "https://atmosspherastudio.com/gestion-casas-rurales-cantabria.html"
     }
-  ]
+   ]
+  },
+  {
+   "@type": "Service",
+   "@id": "https://atmosspherastudio.com/gestion-casas-rurales-cantabria.html#service",
+   "serviceType": "Gestión de casas rurales en Cantabria",
+   "name": "Gestión de casas rurales en Cantabria",
+   "description": "Gestión de casas rurales en Cantabria: precio por noche, anuncios, reservas y atención al huésped. Casa completa o por habitaciones. Sin permanencia.",
+   "provider": {
+    "@type": "LocalBusiness",
+    "@id": "https://atmosspherastudio.com/#business",
+    "name": "Atmossphera Studio",
+    "telephone": "+34674671643",
+    "address": {
+     "@type": "PostalAddress",
+     "addressLocality": "Udías",
+     "addressRegion": "Cantabria",
+     "postalCode": "39507",
+     "addressCountry": "ES"
+    }
+   },
+   "areaServed": {
+    "@type": "AdministrativeArea",
+    "name": "Cantabria"
+   },
+   "url": "https://atmosspherastudio.com/gestion-casas-rurales-cantabria.html"
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://atmosspherastudio.com/gestion-casas-rurales-cantabria.html#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "¿Qué hace una empresa de gestión de casas rurales?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Se ocupa del anuncio, el precio de cada noche, las reservas y los mensajes con los huéspedes. En la gestión integral también de recibirlos, coordinar la limpieza y cuidar el jardín. Tú recibes un informe cada mes y decides lo importante."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Tengo que dejar los portales donde ya estoy?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Revisamos cuáles te traen reservas y cuáles no, y proponemos cambios con esos datos delante."
+     }
+    }
+   ]
+  }
+ ]
 }
 </script>
 <style id="exlibris">
@@ -368,7 +344,7 @@ a.guide:hover{transform:translateY(-5px);box-shadow:0 12px 28px rgba(31,51,38,.1
 footer{color:#D6CCB2}
 </style>
 <link rel="stylesheet" href="/assets/site.css?v=4">
-<link rel="stylesheet" href="/assets/interior.css?v=1">
+<link rel="stylesheet" href="/assets/interior.css?v=2">
 </head>
 <body>
 
@@ -455,22 +431,11 @@ footer{color:#D6CCB2}
         <div class="faq-a"><p>Se ocupa del anuncio, el precio de cada noche, las reservas y los mensajes con los huéspedes. En la gestión integral también de recibirlos, coordinar la limpieza y cuidar el jardín. Tú recibes un informe cada mes y decides lo importante.</p></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q">¿Cuánto cuesta gestionar una casa rural?</button>
-        <div class="faq-a"><p>Si se alquila entera, un 10 % en gestión online o un 20 % en gestión integral, más IVA, calculado sobre lo que genera la casa una vez descontada la comisión de la plataforma. Si se alquila por habitaciones, damos un presupuesto cerrado tras el diagnóstico gratuito.</p></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q">¿En qué zonas de Cantabria trabajáis?</button>
-        <div class="faq-a"><p>En toda Cantabria, con más presencia en la zona occidental: Udías, Cabezón de la Sal, Comillas, San Vicente de la Barquera, Santillana del Mar y Suances. Si tu casa está en otro valle, escríbenos y te decimos si podemos atenderla bien.</p></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q">¿Puedo reservarme la casa para mi familia?</button>
-        <div class="faq-a"><p>Sí. Bloqueas en el calendario las fechas que quieras y nosotros trabajamos con el resto.</p></div>
-      </div>
-      <div class="faq-item">
         <button class="faq-q">¿Tengo que dejar los portales donde ya estoy?</button>
         <div class="faq-a"><p>No. Revisamos cuáles te traen reservas y cuáles no, y proponemos cambios con esos datos delante.</p></div>
       </div>
     </div>
+    <p class="mas-p"><a href="/preguntas-frecuentes.html">Ver todas las preguntas frecuentes</a></p>
   </div>
 </section>
 

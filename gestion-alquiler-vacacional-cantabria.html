@@ -103,137 +103,89 @@ footer{background:var(--pine);color:#9DB39A;padding:32px 0;font-size:.85rem}
 </style>
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@graph": [
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
     {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Atmossphera Studio",
-          "item": "https://atmosspherastudio.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Gestión de alquiler vacacional en Cantabria",
-          "item": "https://atmosspherastudio.com/gestion-alquiler-vacacional-cantabria.html"
-        }
-      ]
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Atmossphera Studio",
+     "item": "https://atmosspherastudio.com/"
     },
     {
-      "@type": "Service",
-      "@id": "https://atmosspherastudio.com/gestion-alquiler-vacacional-cantabria.html#service",
-      "serviceType": "Gestión de alquiler vacacional",
-      "name": "Gestión de alquiler vacacional en Cantabria",
-      "description": "Empresa de gestión de viviendas y pisos turísticos en Cantabria. Precio dinámico, anuncios, reservas y huéspedes. 10% online o 20% integral, más IVA. Sin permanencia.",
-      "provider": {
-        "@type": "LocalBusiness",
-        "@id": "https://atmosspherastudio.com/#business",
-        "name": "Atmossphera Studio",
-        "telephone": "+34674671643",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Udías",
-          "addressRegion": "Cantabria",
-          "postalCode": "39507",
-          "addressCountry": "ES"
-        }
-      },
-      "areaServed": {
-        "@type": "AdministrativeArea",
-        "name": "Cantabria"
-      },
-      "url": "https://atmosspherastudio.com/gestion-alquiler-vacacional-cantabria.html",
-      "availableChannel": {
-        "@type": "ServiceChannel",
-        "serviceUrl": "https://atmosspherastudio.com/gestion-alquiler-vacacional-cantabria.html",
-        "servicePhone": {
-          "@type": "ContactPoint",
-          "telephone": "+34674671643"
-        }
-      }
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://atmosspherastudio.com/gestion-alquiler-vacacional-cantabria.html#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "¿Qué incluye la gestión de alquiler vacacional?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Incluye la optimización del anuncio en Airbnb y Booking, el pricing dinámico ajustado al mercado, la gestión completa de reservas y mensajería, el filtrado de huéspedes y la solicitud de reseñas tras cada estancia. En la modalidad integral añadimos check-in presencial, limpieza coordinada, mantenimiento del jardín y revisión de la vivienda en cada rotación."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Cuánto cuesta la gestión de un alquiler vacacional en Cantabria?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Trabajamos a comisión sobre los ingresos reales cobrados al huésped, una vez deducida la tasa de la plataforma. Nunca cobramos por noches vacías. El porcentaje depende de si eliges gestión online o gestión integral con check-in presencial y limpieza. No hay permanencia."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Tengo que cambiar de PMS o de plataforma?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. Si ya usas un PMS, un channel manager o un dinamizador de precios, lo conectamos y lo operamos nosotros cada día. No cambias de sistema ni tienes que aprender nada nuevo."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿En qué zonas de Cantabria trabajáis?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "En toda la comunidad, con más presencia en la costa occidental: Comillas, San Vicente de la Barquera, Oyambre, Santillana del Mar, Suances, Cabezón de la Sal y Udías, donde está nuestra propia vivienda. También gestionamos pisos turísticos en Santander."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Puedo seguir usando la casa cuando quiera?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Sí. Bloqueas en el calendario las fechas que quieras para ti y nosotros trabajamos sobre el resto del año. Muchos propietarios con los que hablamos usan la vivienda en verano y quieren rentabilizar el resto de temporadas."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Qué hace un gestor de viviendas turísticas?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Se ocupa de todo lo que hace que una vivienda turística genere ingresos sin que el propietario tenga que estar pendiente: el anuncio en Airbnb y Booking, el precio de cada noche, las reservas, los mensajes con los huéspedes y, en la gestión integral, la llegada, la limpieza y el mantenimiento."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Cuánto cobra una empresa de gestión de alquiler vacacional?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Lo habitual es una comisión sobre los ingresos de la vivienda. Nosotros cobramos un 10% en gestión online y un 20% en gestión integral, más IVA, sin cuotas fijas, sin pagos por adelantado y sin permanencia. Un ejemplo con una casa de 120 € y 12 noches al mes: si pasa a 15 noches y a 132 €, ingresa unos 5.500 € más al año. Con la gestión online, nuestra parte son unos 2.450 € con IVA y te quedan unos 3.050 € nuevos. Los precios van sin el IVA que paga el huésped. Lo tienes todo detallado en nuestra página de tarifas."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Gestionáis también hoteles o casas rurales?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Sí. Para hoteles pequeños, posadas y casas rurales ofrecemos gestión y consultoría hotelera centrada en el precio dinámico, los canales de venta y las reseñas."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Sois una gestoría de alojamientos en Cantabria?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. Una gestoría lleva los impuestos y los trámites. Nosotros llevamos el alquiler: el anuncio, el precio, las reservas y los huéspedes. Para el IVA o la licencia te conviene un profesional, y para saber por dónde empezar tienes nuestras guías del IVA del alquiler turístico y de la licencia turística."
-          }
-        }
-      ]
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Gestión de alquiler vacacional en Cantabria",
+     "item": "https://atmosspherastudio.com/gestion-alquiler-vacacional-cantabria.html"
     }
-  ]
+   ]
+  },
+  {
+   "@type": "Service",
+   "@id": "https://atmosspherastudio.com/gestion-alquiler-vacacional-cantabria.html#service",
+   "serviceType": "Gestión de alquiler vacacional",
+   "name": "Gestión de alquiler vacacional en Cantabria",
+   "description": "Empresa de gestión de viviendas y pisos turísticos en Cantabria. Precio dinámico, anuncios, reservas y huéspedes. 10% online o 20% integral, más IVA. Sin permanencia.",
+   "provider": {
+    "@type": "LocalBusiness",
+    "@id": "https://atmosspherastudio.com/#business",
+    "name": "Atmossphera Studio",
+    "telephone": "+34674671643",
+    "address": {
+     "@type": "PostalAddress",
+     "addressLocality": "Udías",
+     "addressRegion": "Cantabria",
+     "postalCode": "39507",
+     "addressCountry": "ES"
+    }
+   },
+   "areaServed": {
+    "@type": "AdministrativeArea",
+    "name": "Cantabria"
+   },
+   "url": "https://atmosspherastudio.com/gestion-alquiler-vacacional-cantabria.html",
+   "availableChannel": {
+    "@type": "ServiceChannel",
+    "serviceUrl": "https://atmosspherastudio.com/gestion-alquiler-vacacional-cantabria.html",
+    "servicePhone": {
+     "@type": "ContactPoint",
+     "telephone": "+34674671643"
+    }
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://atmosspherastudio.com/gestion-alquiler-vacacional-cantabria.html#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "¿En qué zonas de Cantabria trabajáis?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "En toda la comunidad, con más presencia en la costa occidental: Comillas, San Vicente de la Barquera, Oyambre, Santillana del Mar, Suances, Cabezón de la Sal y Udías, donde está nuestra propia vivienda. También gestionamos pisos turísticos en Santander."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Cuánto cobra una empresa de gestión de alquiler vacacional?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Lo habitual es una comisión sobre los ingresos de la vivienda. Nosotros cobramos un 10% en gestión online y un 20% en gestión integral, más IVA, sin cuotas fijas, sin pagos por adelantado y sin permanencia. Un ejemplo con una casa de 120 € y 12 noches al mes: si pasa a 15 noches y a 132 €, ingresa unos 5.500 € más al año. Con la gestión online, nuestra parte son unos 2.450 € con IVA y te quedan unos 3.050 € nuevos. Los precios van sin el IVA que paga el huésped. Lo tienes todo detallado en nuestra página de tarifas."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Sois una gestoría de alojamientos en Cantabria?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Una gestoría lleva los impuestos y los trámites. Nosotros llevamos el alquiler: el anuncio, el precio, las reservas y los huéspedes. Para el IVA o la licencia te conviene un profesional, y para saber por dónde empezar tienes nuestras guías del IVA del alquiler turístico y de la licencia turística."
+     }
+    }
+   ]
+  }
+ ]
 }
 </script>
 <style id="exlibris">
@@ -408,7 +360,7 @@ a.guide:hover{transform:translateY(-5px);box-shadow:0 12px 28px rgba(31,51,38,.1
 footer{color:#D6CCB2}
 </style>
 <link rel="stylesheet" href="/assets/site.css?v=4">
-<link rel="stylesheet" href="/assets/interior.css?v=1">
+<link rel="stylesheet" href="/assets/interior.css?v=2">
 </head>
 <body>
 
@@ -518,42 +470,19 @@ footer{color:#D6CCB2}
     <h2 class="rv rv-d1">Lo que nos preguntan los propietarios</h2>
     <div class="faq-list rv rv-d2">
       <div class="faq-item">
-        <button class="faq-q">¿Qué incluye la gestión de alquiler vacacional?</button>
-        <div class="faq-a"><p>Incluye la optimización del anuncio en Airbnb y Booking, el pricing dinámico ajustado al mercado, la gestión completa de reservas y mensajería, el filtrado de huéspedes y la solicitud de reseñas tras cada estancia. En la modalidad integral añadimos check-in presencial, limpieza coordinada, mantenimiento del jardín y revisión de la vivienda en cada rotación.</p></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q">¿Cuánto cuesta la gestión de un alquiler vacacional en Cantabria?</button>
-        <div class="faq-a"><p>Trabajamos a comisión sobre los ingresos reales cobrados al huésped, una vez deducida la tasa de la plataforma. Nunca cobramos por noches vacías. El porcentaje depende de si eliges gestión online o gestión integral con check-in presencial y limpieza. No hay permanencia.</p></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q">¿Tengo que cambiar de PMS o de plataforma?</button>
-        <div class="faq-a"><p>No. Si ya usas un PMS, un channel manager o un dinamizador de precios, lo conectamos y lo operamos nosotros cada día. No cambias de sistema ni tienes que aprender nada nuevo.</p></div>
-      </div>
-      <div class="faq-item">
         <button class="faq-q">¿En qué zonas de Cantabria trabajáis?</button>
         <div class="faq-a"><p>En toda la comunidad, con más presencia en la costa occidental: Comillas, San Vicente de la Barquera, Oyambre, Santillana del Mar, Suances, Cabezón de la Sal y Udías, donde está nuestra propia vivienda. También gestionamos pisos turísticos en Santander.</p></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q">¿Puedo seguir usando la casa cuando quiera?</button>
-        <div class="faq-a"><p>Sí. Bloqueas en el calendario las fechas que quieras para ti y nosotros trabajamos sobre el resto del año. Muchos propietarios con los que hablamos usan la vivienda en verano y quieren rentabilizar el resto de temporadas.</p></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q">¿Qué hace un gestor de viviendas turísticas?</button>
-        <div class="faq-a"><p>Se ocupa de todo lo que hace que una vivienda turística genere ingresos sin que el propietario tenga que estar pendiente: el anuncio en Airbnb y Booking, el precio de cada noche, las reservas, los mensajes con los huéspedes y, en la gestión integral, la llegada, la limpieza y el mantenimiento.</p></div>
       </div>
       <div class="faq-item">
         <button class="faq-q">¿Cuánto cobra una empresa de gestión de alquiler vacacional?</button>
         <div class="faq-a"><p>Lo habitual es una comisión sobre los ingresos de la vivienda. Nosotros cobramos un 10% en gestión online y un 20% en gestión integral, más IVA, sin cuotas fijas, sin pagos por adelantado y sin permanencia. Un ejemplo con una casa de 120 € y 12 noches al mes: si pasa a 15 noches y a 132 €, ingresa unos 5.500 € más al año. Con la gestión online, nuestra parte son unos 2.450 € con IVA y te quedan unos 3.050 € nuevos. Los precios van sin el IVA que paga el huésped. Lo tienes todo detallado en nuestra página de <a href="/tarifas.html">tarifas</a>, y aquí explicamos <a href="/cuanto-cobra-gestion-piso-turistico.html">cuánto cobra una gestora y qué preguntarle</a>.</p></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q">¿Gestionáis también hoteles o casas rurales?</button>
-        <div class="faq-a"><p>Sí. Para hoteles pequeños, posadas y casas rurales ofrecemos gestión y consultoría hotelera centrada en el precio dinámico, los canales de venta y las reseñas.</p></div>
-      </div>
-      <div class="faq-item">
         <button class="faq-q">¿Sois una gestoría de alojamientos en Cantabria?</button>
         <div class="faq-a"><p>No. Una gestoría lleva los impuestos y los trámites. Nosotros llevamos el alquiler: el anuncio, el precio, las reservas y los huéspedes. Para el IVA o la licencia te conviene un profesional, y para saber por dónde empezar tienes nuestras guías del <a href="/iva-alquiler-turistico-cantabria.html">IVA del alquiler turístico</a> y de la <a href="/licencia-turistica-cantabria.html">licencia turística</a>.</p></div>
       </div>
     </div>
+    <p class="mas-p"><a href="/preguntas-frecuentes.html">Ver todas las preguntas frecuentes</a></p>
   </div>
 </section>
 

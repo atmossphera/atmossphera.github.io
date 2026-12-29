@@ -37,7 +37,7 @@ h3,.card h3,.guide h3,.plan h3{font-size:clamp(22px,1.9vw,27px);line-height:1.18
 .faq-list{border-top:1px solid var(--pine)}.faq-item{border-bottom-color:var(--line)}
 .faq-q{font:500 19px/1.35 var(--sans)}
 .zones a{border-radius:6px;font-size:16px;padding:9px 16px;background:none}.zones a:hover{transform:none;background:var(--card)}
-.band{background:var(--clay);color:var(--card);padding:clamp(64px,8vw,112px) 0}
+.band{background:var(--pine);color:var(--card);padding:clamp(64px,8vw,112px) 0}
 .band h2,.band h3{color:var(--card);font-weight:400}.band p{color:var(--card);font-size:18px}
 .band .btn{background:var(--amber);color:var(--pine)}.band .btn:hover{background:var(--card);color:var(--pine)}
 
@@ -74,3 +74,11 @@ header.top{display:block;padding:0;border:0}
 .cx .cx-md button{border-radius:6px}
 @media(max-width:700px){.legal table{display:block;overflow-x:auto}}
 @media(max-width:560px){.mun-caja{overflow-x:auto}.mun th,.mun td{padding:11px 4px}.mun{font-size:14.5px}.mun thead th,.mun thead button{font-size:13px;line-height:1.25;letter-spacing:0;text-transform:none;white-space:normal;text-align:right;vertical-align:bottom}.mun thead th:first-child,.mun thead th:first-child button{text-align:left}.mun th:last-child,.mun td:last-child{padding-right:0}}
+/* mapa de zonas y enlaces a la página que explica cada tema */
+.z-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(32px,5vw,80px);align-items:center}
+.z-l{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line)}.z-l li{margin:0;padding:0}
+.z-l a{display:block;padding:12px 0;border-bottom:1px solid var(--line);font:400 clamp(20px,1.8vw,25px)/1.2 var(--serif);color:var(--pine);text-decoration:none;transition:padding .35s,color .2s}.z-l small{display:block;margin-top:4px;font:400 15.5px/1.4 var(--sans);color:var(--muted)}.z-l a:hover,.z-l a.on{padding-left:14px;color:var(--clay)}
+.mapa{width:100%;height:auto;overflow:visible}.mapa path{fill:var(--paper);stroke:var(--pine);stroke-width:2.5;stroke-linejoin:round}
+.pin{cursor:pointer}.pin circle{transition:scale .35s,fill .2s;transform-box:fill-box;transform-origin:center}.pin .pt{fill:var(--clay)}.pin .ha{fill:var(--clay);opacity:.16;scale:.55}.pin.on .ha{scale:1.7}.pin.on .pt{scale:1.25}
+.mas-p{margin:22px 0 0}.mas-p a{color:var(--clay);text-underline-offset:.2em}
+@media(max-width:860px){.z-in{grid-template-columns:1fr}.mapa{order:-1}}

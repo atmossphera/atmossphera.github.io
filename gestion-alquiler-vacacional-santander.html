@@ -103,89 +103,81 @@ footer{background:var(--pine);color:#9DB39A;padding:32px 0;font-size:.85rem}
 </style>
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@graph": [
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
     {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Atmossphera Studio",
-          "item": "https://atmosspherastudio.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Alquiler vacacional en Santander",
-          "item": "https://atmosspherastudio.com/gestion-alquiler-vacacional-santander.html"
-        }
-      ]
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Atmossphera Studio",
+     "item": "https://atmosspherastudio.com/"
     },
     {
-      "@type": "Service",
-      "@id": "https://atmosspherastudio.com/gestion-alquiler-vacacional-santander.html#service",
-      "serviceType": "Gestión de alquiler vacacional",
-      "name": "Gestión de alquiler vacacional en Santander",
-      "description": "Gestión de pisos turísticos y alquiler vacacional en Santander. Precio ajustado cada día, reservas y huéspedes gestionados. Sin permanencia.",
-      "provider": {
-        "@type": "LocalBusiness",
-        "@id": "https://atmosspherastudio.com/#business",
-        "name": "Atmossphera Studio",
-        "telephone": "+34674671643",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Udías",
-          "addressRegion": "Cantabria",
-          "postalCode": "39507",
-          "addressCountry": "ES"
-        }
-      },
-      "areaServed": {
-        "@type": "City",
-        "name": "Santander"
-      },
-      "url": "https://atmosspherastudio.com/gestion-alquiler-vacacional-santander.html",
-      "availableChannel": {
-        "@type": "ServiceChannel",
-        "serviceUrl": "https://atmosspherastudio.com/gestion-alquiler-vacacional-santander.html",
-        "servicePhone": {
-          "@type": "ContactPoint",
-          "telephone": "+34674671643"
-        }
-      }
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://atmosspherastudio.com/gestion-alquiler-vacacional-santander.html#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "¿Gestionáis pisos turísticos en Santander?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Sí. Aunque nuestra base está en la costa occidental de Cantabria, gestionamos pisos turísticos en Santander. Lo que no hacemos es coger más viviendas de las que podemos atender bien, así que la disponibilidad depende del momento."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Cómo se fija el precio de un piso en Santander?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No por temporadas fijas. Miramos qué están pidiendo los pisos comparables al tuyo cada semana, cómo va la demanda y qué hay en el calendario de la ciudad, y movemos la tarifa en consecuencia. En una plaza con tanta oferta, el precio de hace tres meses casi nunca es el precio correcto."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Qué pasa con los vecinos y las fiestas?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Trabajamos con solicitud de reserva manual, verificación de identidad obligatoria, regla anti fiestas y llamada previa al huésped cuando algo no nos encaja. Preferimos rechazar una reserva a tener un problema con la comunidad."
-          }
-        }
-      ]
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Alquiler vacacional en Santander",
+     "item": "https://atmosspherastudio.com/gestion-alquiler-vacacional-santander.html"
     }
-  ]
+   ]
+  },
+  {
+   "@type": "Service",
+   "@id": "https://atmosspherastudio.com/gestion-alquiler-vacacional-santander.html#service",
+   "serviceType": "Gestión de alquiler vacacional",
+   "name": "Gestión de alquiler vacacional en Santander",
+   "description": "Gestión de pisos turísticos y alquiler vacacional en Santander. Precio ajustado cada día, reservas y huéspedes gestionados. Sin permanencia.",
+   "provider": {
+    "@type": "LocalBusiness",
+    "@id": "https://atmosspherastudio.com/#business",
+    "name": "Atmossphera Studio",
+    "telephone": "+34674671643",
+    "address": {
+     "@type": "PostalAddress",
+     "addressLocality": "Udías",
+     "addressRegion": "Cantabria",
+     "postalCode": "39507",
+     "addressCountry": "ES"
+    }
+   },
+   "areaServed": {
+    "@type": "City",
+    "name": "Santander"
+   },
+   "url": "https://atmosspherastudio.com/gestion-alquiler-vacacional-santander.html",
+   "availableChannel": {
+    "@type": "ServiceChannel",
+    "serviceUrl": "https://atmosspherastudio.com/gestion-alquiler-vacacional-santander.html",
+    "servicePhone": {
+     "@type": "ContactPoint",
+     "telephone": "+34674671643"
+    }
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://atmosspherastudio.com/gestion-alquiler-vacacional-santander.html#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "¿Gestionáis pisos turísticos en Santander?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sí. Aunque nuestra base está en la costa occidental de Cantabria, gestionamos pisos turísticos en Santander. Lo que no hacemos es coger más viviendas de las que podemos atender bien, así que la disponibilidad depende del momento."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Cómo se fija el precio de un piso en Santander?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No por temporadas fijas. Miramos qué están pidiendo los pisos comparables al tuyo cada semana, cómo va la demanda y qué hay en el calendario de la ciudad, y movemos la tarifa en consecuencia. En una plaza con tanta oferta, el precio de hace tres meses casi nunca es el precio correcto."
+     }
+    }
+   ]
+  }
+ ]
 }
 </script>
 <style id="exlibris">
@@ -360,7 +352,7 @@ a.guide:hover{transform:translateY(-5px);box-shadow:0 12px 28px rgba(31,51,38,.1
 footer{color:#D6CCB2}
 </style>
 <link rel="stylesheet" href="/assets/site.css?v=4">
-<link rel="stylesheet" href="/assets/interior.css?v=1">
+<link rel="stylesheet" href="/assets/interior.css?v=2">
 </head>
 <body>
 
@@ -413,20 +405,9 @@ footer{color:#D6CCB2}
 
 <section class="sec">
   <div class="wrap">
-    <div class="eyebrow rv">Todo incluido</div>
-    <h2 class="rv rv-d1">Qué gestionamos por ti</h2>
-    <ul class="svc-list rv rv-d2">
-      <li>Optimización del anuncio en Airbnb y Booking</li>
-      <li>Pricing dinámico ajustado al mercado real</li>
-      <li>Gestión completa de reservas y mensajería</li>
-      <li>Filtrado de huéspedes y llamada previa cuando hace falta</li>
-      <li>Fotografía y contenido en @atmossphera.studio</li>
-      <li>Solicitud de reseñas y seguimiento post-estancia</li>
-      <li>Limpieza coordinada</li>
-      <li>Mantenimiento del jardín</li>
-      <li>Detalle de bienvenida para cada familia</li>
-      <li>Revisión de la vivienda en cada rotación</li>
-    </ul>
+    <h2 class="rv">Qué gestionamos por ti</h2>
+    <p class="lead rv rv-d1">El anuncio, el precio de cada noche, las reservas y los huéspedes. Si lo prefieres, también la llegada, la limpieza y el cuidado de la casa. Cobramos un porcentaje de lo que ingresa, nunca por noches vacías.</p>
+    <p class="mas-p rv rv-d1"><a href="/tarifas.html">Qué incluye cada opción y cuánto te quedaría</a></p>
   </div>
 </section>
 
@@ -451,11 +432,8 @@ footer{color:#D6CCB2}
         <button class="faq-q">¿Cómo se fija el precio de un piso en Santander?</button>
         <div class="faq-a"><p>No por temporadas fijas. Miramos qué están pidiendo los pisos comparables al tuyo cada semana, cómo va la demanda y qué hay en el calendario de la ciudad, y movemos la tarifa en consecuencia. En una plaza con tanta oferta, el precio de hace tres meses casi nunca es el precio correcto.</p></div>
       </div>
-      <div class="faq-item">
-        <button class="faq-q">¿Qué pasa con los vecinos y las fiestas?</button>
-        <div class="faq-a"><p>Trabajamos con solicitud de reserva manual, verificación de identidad obligatoria, regla anti fiestas y llamada previa al huésped cuando algo no nos encaja. Preferimos rechazar una reserva a tener un problema con la comunidad.</p></div>
-      </div>
     </div>
+    <p class="mas-p"><a href="/preguntas-frecuentes.html">Ver todas las preguntas frecuentes</a></p>
   </div>
 </section>
 

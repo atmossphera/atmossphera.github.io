@@ -103,105 +103,81 @@ footer{background:var(--pine);color:#9DB39A;padding:32px 0;font-size:.85rem}
 </style>
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@graph": [
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
     {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Atmossphera Studio",
-          "item": "https://atmosspherastudio.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Alquiler vacacional en Comillas",
-          "item": "https://atmosspherastudio.com/gestion-alquiler-vacacional-comillas.html"
-        }
-      ]
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Atmossphera Studio",
+     "item": "https://atmosspherastudio.com/"
     },
     {
-      "@type": "Service",
-      "@id": "https://atmosspherastudio.com/gestion-alquiler-vacacional-comillas.html#service",
-      "serviceType": "Gestión de alquiler vacacional",
-      "name": "Gestión de alquiler vacacional en Comillas",
-      "description": "Gestión de viviendas turísticas y alquiler vacacional en Comillas y Oyambre. Ajustamos el precio por temporada, filtramos huéspedes y cuidamos la casa. Sin permanencia.",
-      "provider": {
-        "@type": "LocalBusiness",
-        "@id": "https://atmosspherastudio.com/#business",
-        "name": "Atmossphera Studio",
-        "telephone": "+34674671643",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Udías",
-          "addressRegion": "Cantabria",
-          "postalCode": "39507",
-          "addressCountry": "ES"
-        }
-      },
-      "areaServed": {
-        "@type": "City",
-        "name": "Comillas"
-      },
-      "url": "https://atmosspherastudio.com/gestion-alquiler-vacacional-comillas.html",
-      "availableChannel": {
-        "@type": "ServiceChannel",
-        "serviceUrl": "https://atmosspherastudio.com/gestion-alquiler-vacacional-comillas.html",
-        "servicePhone": {
-          "@type": "ContactPoint",
-          "telephone": "+34674671643"
-        }
-      }
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://atmosspherastudio.com/gestion-alquiler-vacacional-comillas.html#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "¿Trabajáis también en Oyambre y Ruiloba?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Sí. Comillas, Oyambre, Ruiloba y Alfoz de Lloredo son nuestra zona natural de trabajo, junto con San Vicente de la Barquera y Udías. Es donde mejor conocemos el mercado y donde podemos estar presentes el mismo día."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Mi casa solo se llena en agosto, ¿se puede arreglar?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Suele ser lo más habitual y casi siempre es cuestión de precio y de estancia mínima. Ajustar la tarifa de media y baja temporada y bajar la estancia mínima fuera de las semanas fuertes es lo primero que proponemos, y no requiere ninguna inversión."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Quién recibe a los huéspedes?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Nosotros. En la modalidad integral hacemos check-in presencial: recibimos a la familia en la casa el día de llegada, les enseñamos la vivienda y les contamos los mejores rincones de la zona."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Puedo alquilar un piso en Comillas como vivienda turística?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Depende del edificio. El Plan General no permite este uso por encima de plantas con viviendas cuando no ocupa todo el edificio. Antes de nada, pide al ayuntamiento el informe de compatibilidad urbanística."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Cuánto cuesta la gestión de una vivienda turística en Comillas?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Un 10 % en gestión online o un 20 % en gestión integral, más IVA, sobre lo que queda después de descontar la comisión de la plataforma. No hay cuota de alta ni permanencia, y no cobramos por noches vacías."
-          }
-        }
-      ]
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Alquiler vacacional en Comillas",
+     "item": "https://atmosspherastudio.com/gestion-alquiler-vacacional-comillas.html"
     }
-  ]
+   ]
+  },
+  {
+   "@type": "Service",
+   "@id": "https://atmosspherastudio.com/gestion-alquiler-vacacional-comillas.html#service",
+   "serviceType": "Gestión de alquiler vacacional",
+   "name": "Gestión de alquiler vacacional en Comillas",
+   "description": "Gestión de viviendas turísticas y alquiler vacacional en Comillas y Oyambre. Ajustamos el precio por temporada, filtramos huéspedes y cuidamos la casa. Sin permanencia.",
+   "provider": {
+    "@type": "LocalBusiness",
+    "@id": "https://atmosspherastudio.com/#business",
+    "name": "Atmossphera Studio",
+    "telephone": "+34674671643",
+    "address": {
+     "@type": "PostalAddress",
+     "addressLocality": "Udías",
+     "addressRegion": "Cantabria",
+     "postalCode": "39507",
+     "addressCountry": "ES"
+    }
+   },
+   "areaServed": {
+    "@type": "City",
+    "name": "Comillas"
+   },
+   "url": "https://atmosspherastudio.com/gestion-alquiler-vacacional-comillas.html",
+   "availableChannel": {
+    "@type": "ServiceChannel",
+    "serviceUrl": "https://atmosspherastudio.com/gestion-alquiler-vacacional-comillas.html",
+    "servicePhone": {
+     "@type": "ContactPoint",
+     "telephone": "+34674671643"
+    }
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://atmosspherastudio.com/gestion-alquiler-vacacional-comillas.html#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "¿Trabajáis también en Oyambre y Ruiloba?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sí. Comillas, Oyambre, Ruiloba y Alfoz de Lloredo son nuestra zona natural de trabajo, junto con San Vicente de la Barquera y Udías. Es donde mejor conocemos el mercado y donde podemos estar presentes el mismo día."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Puedo alquilar un piso en Comillas como vivienda turística?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Depende del edificio. El Plan General no permite este uso por encima de plantas con viviendas cuando no ocupa todo el edificio. Antes de nada, pide al ayuntamiento el informe de compatibilidad urbanística."
+     }
+    }
+   ]
+  }
+ ]
 }
 </script>
 <style id="exlibris">
@@ -386,7 +362,7 @@ footer{color:#D6CCB2}
 @media(max-width:640px){.tabla thead{position:absolute;left:-9999px}.tabla tr{display:block;padding:16px 0;border-bottom:1px solid var(--line)}.tabla th,.tabla td{display:block;width:auto!important;border:0;padding:2px 0}}
 </style>
 <link rel="stylesheet" href="/assets/site.css?v=4">
-<link rel="stylesheet" href="/assets/interior.css?v=1">
+<link rel="stylesheet" href="/assets/interior.css?v=2">
 </head>
 <body>
 
@@ -489,20 +465,9 @@ footer{color:#D6CCB2}
 
 <section class="sec">
   <div class="wrap">
-    <div class="eyebrow rv">Todo incluido</div>
-    <h2 class="rv rv-d1">Qué gestionamos por ti</h2>
-    <ul class="svc-list rv rv-d2">
-      <li>Optimización del anuncio en Airbnb y Booking</li>
-      <li>Pricing dinámico ajustado al mercado real</li>
-      <li>Gestión completa de reservas y mensajería</li>
-      <li>Filtrado de huéspedes y llamada previa cuando hace falta</li>
-      <li>Fotografía y contenido en @atmossphera.studio</li>
-      <li>Solicitud de reseñas y seguimiento post-estancia</li>
-      <li>Limpieza coordinada</li>
-      <li>Mantenimiento del jardín</li>
-      <li>Detalle de bienvenida para cada familia</li>
-      <li>Revisión de la vivienda en cada rotación</li>
-    </ul>
+    <h2 class="rv">Qué gestionamos por ti</h2>
+    <p class="lead rv rv-d1">El anuncio, el precio de cada noche, las reservas y los huéspedes. Si lo prefieres, también la llegada, la limpieza y el cuidado de la casa. Cobramos un porcentaje de lo que ingresa, nunca por noches vacías.</p>
+    <p class="mas-p rv rv-d1"><a href="/tarifas.html">Qué incluye cada opción y cuánto te quedaría</a></p>
   </div>
 </section>
 
@@ -524,22 +489,11 @@ footer{color:#D6CCB2}
         <div class="faq-a"><p>Sí. Comillas, Oyambre, Ruiloba y Alfoz de Lloredo son nuestra zona natural de trabajo, junto con San Vicente de la Barquera y Udías. Es donde mejor conocemos el mercado y donde podemos estar presentes el mismo día.</p></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q">Mi casa solo se llena en agosto, ¿se puede arreglar?</button>
-        <div class="faq-a"><p>Suele ser lo más habitual y casi siempre es cuestión de precio y de estancia mínima. Ajustar la tarifa de media y baja temporada y bajar la estancia mínima fuera de las semanas fuertes es lo primero que proponemos, y no requiere ninguna inversión.</p></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q">¿Quién recibe a los huéspedes?</button>
-        <div class="faq-a"><p>Nosotros. En la modalidad integral hacemos check-in presencial: recibimos a la familia en la casa el día de llegada, les enseñamos la vivienda y les contamos los mejores rincones de la zona.</p></div>
-      </div>
-      <div class="faq-item">
         <button class="faq-q">¿Puedo alquilar un piso en Comillas como vivienda turística?</button>
         <div class="faq-a"><p>Depende del edificio. El Plan General no permite este uso por encima de plantas con viviendas cuando no ocupa todo el edificio. Antes de nada, pide al ayuntamiento el informe de compatibilidad urbanística.</p></div>
       </div>
-      <div class="faq-item">
-        <button class="faq-q">¿Cuánto cuesta la gestión de una vivienda turística en Comillas?</button>
-        <div class="faq-a"><p>Un 10 % en gestión online o un 20 % en gestión integral, más IVA, sobre lo que queda después de descontar la comisión de la plataforma. No hay cuota de alta ni permanencia, y no cobramos por noches vacías.</p></div>
-      </div>
     </div>
+    <p class="mas-p"><a href="/preguntas-frecuentes.html">Ver todas las preguntas frecuentes</a></p>
   </div>
 </section>
 
