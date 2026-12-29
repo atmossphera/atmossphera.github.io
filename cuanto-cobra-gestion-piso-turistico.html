@@ -325,12 +325,12 @@ footer{color:#D6CCB2}
 .gn .y span{color:#D6CCB2}
 @media(max-width:760px){.gn{grid-template-columns:1fr;gap:10px}.gn div{padding:14px 16px}}
 </style>
-<link rel="stylesheet" href="/assets/interior.css?v=2">
+<link rel="stylesheet" href="/assets/interior.css?v=3">
 </head>
 <body>
 
 <a class="salta" href="#contenido">Ir al contenido</a>
-<header class="top">
+<header class="top sobre">
   <div class="wrap">
     <a href="/" class="brand" aria-label="Atmossphera Studio, inicio"><img src="/logo-icon-green.png" alt="" width="46" height="21">Atmossphera Studio</a>
     <nav class="top-tipos" aria-label="Páginas"><a href="/#dia">Cómo trabajamos</a><a href="/tarifas.html">Tarifas</a><a href="/zonas.html">Zonas</a><a href="/guias.html">Guías</a></nav>
@@ -339,13 +339,14 @@ footer{color:#D6CCB2}
 </header>
 <span id="contenido" tabindex="-1"></span>
 
-<section class="hero">
+<section class="hero foto">
+  <img class="hf" src="/assets/pueblo.webp" srcset="/assets/pueblo-960.webp 960w, /assets/pueblo.webp 1200w" sizes="(max-width:700px) 70vw, 100vw" alt="Pueblo de tejados rojos entre prados en Cantabria" fetchpriority="high" style="object-position:50% 78%">
   <div class="wrap">
     <nav class="crumbs" aria-label="Migas de pan">
       <a href="/">Atmossphera Studio</a><span aria-hidden="true">/</span><span>Cuánto cobra una gestora</span>
     </nav>
     <h1 class="rv rv-d1">¿Cuánto cobra una empresa por <span class="em">gestionar un piso turístico?</span></h1>
-    <p class="lead rv rv-d2">Casi siempre un porcentaje de lo que ingresa la vivienda. Nosotros cobramos un 10 % si llevamos solo la parte online y un 20 % si también nos ocupamos de la casa, más IVA en los dos casos. Pero el porcentaje solo se entiende sabiendo sobre qué se calcula y qué incluye.</p>
+    <p class="lead rv rv-d2">Casi siempre un porcentaje de lo que ingresa la vivienda. Nosotros, un 10 % si llevamos solo la parte online y un 20 % si también nos ocupamos de la casa, más IVA.</p>
     <div class="actions rv rv-d3">
       <a class="btn btn-primary" href="/contacto.html">Pide tu diagnóstico gratuito</a>
       <a class="btn btn-ghost" href="/tarifas.html">Ver nuestras tarifas</a>
@@ -363,19 +364,17 @@ footer{color:#D6CCB2}
 
 <section class="sec">
   <div class="wrap">
-    <div class="eyebrow rv">Precios publicados</div>
-    <h2 class="rv rv-d1">Lo que cobran las gestoras que enseñan su tarifa</h2>
-    <p class="lead rv rv-d2">En diciembre de 2026 miramos las webs de varias gestoras que trabajan en Cantabria. La mayoría no publica su porcentaje en las páginas que vimos. Estos son los que sí encontramos, junto al nuestro:</p>
-    <table class="fines rv rv-d2">
-      <thead><tr><th>Empresa</th><th>Qué publica</th><th>Comisión</th></tr></thead>
-      <tbody>
-        <tr><td>Gestora A</td><td>Gestión integral, sobre lo que recibe el propietario</td><td>18 % + IVA</td></tr>
-        <tr><td>Gestora B</td><td>Gestión completa, sobre cada reserva</td><td>20 %</td></tr>
-        <tr><td>Atmossphera Studio</td><td>Gestión online</td><td>10 % + IVA</td></tr>
-        <tr><td>Atmossphera Studio</td><td>Gestión integral</td><td>20 % + IVA</td></tr>
-      </tbody>
-    </table>
-    <p class="meta rv rv-d2">Son solo dos ejemplos, no una media del mercado. Las tarifas pueden cambiar: pide siempre la actual a cada empresa.</p>
+    <h2 class="rv">Online al 10 %. Integral al 20 %.</h2>
+    <p class="lead rv rv-d1">Hay gestoras que llegan al 25 %, y no todas ofrecen gestión online.</p>
+    <ul class="regla rv rv-d2">
+      <li class="yo" style="--x:10%"><b>10 %</b>Nuestra gestión online</li>
+      <li style="--x:21%"><b>12 %</b>Gestión online de otra gestora</li>
+      <li style="--x:54%"><b>18 %</b>Integral de otra gestora</li>
+      <li class="yo" style="--x:65%"><b>20 %</b>Nuestra gestión integral</li>
+      <li style="--x:93%"><b>25 %</b>Donde llegan otras en España</li>
+    </ul>
+    <p class="meta rv rv-d2">Más IVA. El 12 % y el 18 % son tarifas que dos gestoras publican para Cantabria, vistas en diciembre de 2026. Por la integral, la primera cobra un 20 %, como nosotros. En España lo habitual va del 15 al 25 %, según <a href="https://www.hostaway.com/es-ES/glossary/management-fee/" rel="nofollow">Hostaway</a>. Pide siempre la tarifa actual a cada empresa.</p>
+    <p class="mas-p"><a href="/tarifas.html#incluido">Qué va incluido en las nuestras</a></p>
   </div>
 </section>
 
@@ -462,5 +461,6 @@ e.forEach(function(x){o.observe(x)})})();
 document.querySelectorAll(".faq-item.open").forEach(function(o){o.classList.remove("open");o.querySelector(".faq-a").style.maxHeight=null});
 if(!op){i.classList.add("open");a.style.maxHeight=a.scrollHeight+"px"}})})})();
 </script>
+<script src="/assets/interior.js?v=1" defer></script>
 </body>
 </html>

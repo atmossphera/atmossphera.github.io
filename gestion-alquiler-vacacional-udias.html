@@ -370,12 +370,12 @@ a.guide:hover{transform:translateY(-5px);box-shadow:0 12px 28px rgba(31,51,38,.1
 footer{color:#D6CCB2}
 </style>
 <link rel="stylesheet" href="/assets/site.css?v=4">
-<link rel="stylesheet" href="/assets/interior.css?v=2">
+<link rel="stylesheet" href="/assets/interior.css?v=3">
 </head>
 <body>
 
 <a class="salta" href="#contenido">Ir al contenido</a>
-<header class="top">
+<header class="top sobre">
   <div class="wrap">
     <a href="/" class="brand" aria-label="Atmossphera Studio, inicio"><img src="/logo-icon-green.png" alt="" width="46" height="21">Atmossphera Studio</a>
     <nav class="top-tipos" aria-label="Páginas"><a href="/#dia">Cómo trabajamos</a><a href="/tarifas.html">Tarifas</a><a href="/zonas.html">Zonas</a><a href="/guias.html">Guías</a></nav>
@@ -384,7 +384,8 @@ footer{color:#D6CCB2}
 </header>
 <span id="contenido" tabindex="-1"></span>
 
-<section class="hero">
+<section class="hero foto">
+  <img class="hf" src="/assets/brezo.webp" srcset="/assets/brezo-960.webp 960w, /assets/brezo.webp 1920w" sizes="(max-width:700px) 70vw, 100vw" alt="Brezo en flor y montañas con niebla en Cantabria" fetchpriority="high" style="object-position:50% 62%">
   <div class="wrap">
     <nav class="crumbs" aria-label="Migas de pan">
       <a href="/">Atmossphera Studio</a><span aria-hidden="true">/</span><span>Alquiler vacacional en Udías</span>
@@ -501,5 +502,6 @@ e.forEach(function(x){o.observe(x)})})();
 document.querySelectorAll(".faq-item.open").forEach(function(o){o.classList.remove("open");o.querySelector(".faq-a").style.maxHeight=null});
 if(!op){i.classList.add("open");a.style.maxHeight=a.scrollHeight+"px"}})})})();
 </script>
+<script src="/assets/interior.js?v=1" defer></script>
 </body>
 </html>
