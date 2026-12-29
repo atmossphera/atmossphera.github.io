@@ -82,7 +82,7 @@ header.top{display:block;padding:0;border:0}
 .z-l a{display:block;padding:12px 0;border-bottom:1px solid var(--line);font:400 clamp(20px,1.8vw,25px)/1.2 var(--serif);color:var(--pine);text-decoration:none;transition:padding .35s,color .2s}.z-l small{display:block;margin-top:4px;font:400 15.5px/1.4 var(--sans);color:var(--muted)}.z-l a:hover,.z-l a.on{padding-left:14px;color:var(--clay)}
 .mapa{width:100%;height:auto;overflow:visible}.mapa path{fill:var(--paper);stroke:var(--pine);stroke-width:2.5;stroke-linejoin:round}
 .pin{cursor:pointer}.pin circle{transition:scale .35s,fill .2s;transform-box:fill-box;transform-origin:center}.pin .pt{fill:var(--clay)}.pin .ha{fill:var(--clay);opacity:.16;scale:.55}.pin.on .ha{scale:1.7}.pin.on .pt{scale:1.25}
-.mas-p{margin:22px 0 0}.mas-p a{color:var(--clay);text-underline-offset:.2em}
+.mas-p{margin:22px 0 0}.mas-p a{color:var(--clay)}
 @media(max-width:860px){.z-in{grid-template-columns:1fr}.mapa{order:-1}}
 /* ---- foto grande ---- */
 /* título sobre una foto a todo el ancho */
@@ -136,3 +136,8 @@ header.top.sobre.fijo{position:fixed;background:var(--fog);color:var(--pine);ani
 .fines{border-top:1px solid var(--pine)}.fines th{color:var(--muted)}.fines td{vertical-align:baseline;border-color:var(--line)}
 .fines td:last-child{font:400 clamp(21px,1.8vw,26px)/1.2 var(--serif);font-variant-numeric:lining-nums;color:var(--clay)}
 @media(max-width:560px){header.top .wrap{gap:12px;padding-inline:20px}header.top .brand{gap:8px;font-size:15.5px}.top-mas a.top-cta{height:36px;padding:0 13px;font-size:14px}}@media(max-width:345px){header.top .brand{gap:0;font-size:0}}
+/* enlaces: sin subrayar, se distinguen por el color (granate; dorado sobre verde o foto) */
+a,.crumbs a:hover,.zi a:hover,.zonas-note a{text-decoration:none}
+:is(p,td,dd,h3) a:not([class]),li>a:not([class]):not(nav a,.zones a,.z-l a,.menu a){color:var(--clay);transition:color .2s}:is(p,td,dd,h3) a:not([class]):hover,li>a:not([class]):not(nav a,.zones a,.z-l a,.menu a):hover{color:var(--pine)}
+.band :is(p,h3) a:not([class]){color:var(--amber)}.band :is(p,h3) a:not([class]):hover{color:var(--card)}
+.hero.foto p.meta a:not([class]),.hero.foto .lead a:not([class]){color:#F2D594}.hero.foto p.meta a:not([class]):hover,.hero.foto .lead a:not([class]):hover{color:#fff}
